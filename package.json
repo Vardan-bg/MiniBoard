@@ -1,0 +1,8 @@
+{
+  "name": "miniboard",
+  "packageManager": "pnpm@12.31.0",
+  "version": "1.0.0",
+  "description": "MiniBoard project",
+  "author": "Tanches",
+  "license": "MIT"
+}

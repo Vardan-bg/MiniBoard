@@ -26,10 +26,10 @@
 ## Текущий этап: 1. Подготовка проекта
 
 ### Сделано
-- (пока ничего)
+- T1.0 Инициализация: проект вне OneDrive, docs, git init, базовые файлы, первый коммит (`2e8498f`)
 
 ### Задачи этапа
-- [ ] T1.0 Инициализация: перенос вне OneDrive, docs, git init, базовые файлы, первый коммит
+- [x] T1.0 Инициализация: перенос вне OneDrive, docs, git init, базовые файлы, первый коммит
 - [ ] T1.1 pnpm workspace: корневой package.json, pnpm-workspace.yaml, pnpm install
 - [ ] T1.2 packages/config: tsconfig preset, ESLint (flat config), Prettier
 - [ ] T1.3 Пакеты-заготовки packages/contracts и packages/api-client, общие скрипты
@@ -38,7 +38,7 @@
 - [ ] Валидация этапа
 
 ### Следующая задача
-T1.0 — см. задание ментора.
+T1.1 — pnpm workspace: корневой `package.json`, `pnpm-workspace.yaml`, `pnpm install`.
 
 ## Проблемы и открытые вопросы
 - Тип cookie topology — до этапа 5 (ADR-014).
@@ -50,3 +50,4 @@ T1.0 — см. задание ментора.
 | Дата | Событие |
 |---|---|
 | 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0 |
+| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1 |
