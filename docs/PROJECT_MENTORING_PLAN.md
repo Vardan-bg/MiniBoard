@@ -87,17 +87,19 @@ Frontend + Node.js.
 Темы: pnpm workspaces, workspace protocol, TypeScript presets, ESLint (flat config), Prettier, git flow,
 .env и .env.example, `.gitattributes`/LF, `.editorconfig`, базовый CI.
 Результат: monorepo без приложений, с рабочими install / lint / typecheck и зелёным CI на PR.
+Статус этапа: завершён (2026-12-27).
+
 Критерии:
 
-- [ ] Репозиторий git, ветка main; работа через feature-ветки и осмысленные коммиты.
-- [ ] `pnpm-workspace.yaml` покрывает `apps/*` и `packages/*`; корневой `package.json`: private, packageManager, engines; `.nvmrc` с актуальной LTS.
-- [ ] `.gitignore` исключает node_modules, артефакты сборки, .env*, coverage, MENTOR.md; `.env.example` содержит только имена переменных; секретов в истории нет.
-- [ ] `.gitattributes` задаёт LF, `.editorconfig` задаёт charset/indent/final newline.
-- [ ] `packages/config` экспортирует общий tsconfig и конфиг ESLint/Prettier, используемые пакетами.
-- [ ] `packages/contracts` и `packages/api-client` заведены как workspace-пакеты с typecheck (наполняются на этапах 3 и 6).
-- [ ] `pnpm install && pnpm lint && pnpm typecheck` проходят с чистого клона.
-- [ ] GitHub Actions: workflow на PR — install, lint, typecheck.
-- [ ] Четыре документа в docs/ актуальны.
+- [x] Репозиторий git, ветка main; работа через feature-ветки и осмысленные коммиты.
+- [x] `pnpm-workspace.yaml` покрывает `apps/*` и `packages/*`; корневой `package.json`: private, packageManager, engines; `.nvmrc` с актуальной LTS.
+- [x] `.gitignore` исключает node_modules, артефакты сборки, .env*, coverage, MENTOR.md; `.env.example` содержит только имена переменных; секретов в истории нет.
+- [x] `.gitattributes` задаёт LF, `.editorconfig` задаёт charset/indent/final newline.
+- [x] `packages/config` экспортирует общий tsconfig и конфиг ESLint/Prettier, используемые пакетами.
+- [x] `packages/contracts` и `packages/api-client` заведены как workspace-пакеты с typecheck (наполняются на этапах 3 и 6).
+- [x] `pnpm install && pnpm lint && pnpm typecheck` проходят с чистого клона.
+- [x] GitHub Actions: workflow на PR — install, lint, typecheck.
+- [x] Четыре документа в docs/ актуальны.
 
 ### Этап 2. React и Next.js (Web на mock-данных)
 

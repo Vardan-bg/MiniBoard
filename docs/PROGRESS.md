@@ -5,25 +5,25 @@
 
 ## Сводка этапов
 
-| #   | Этап                      | Статус   | Завершён |
-| --- | ------------------------- | -------- | -------- |
-| 1   | Подготовка проекта        | В работе | —        |
-| 2   | React и Next.js           | Ожидает  | —        |
-| 3   | Fastify Backend           | Ожидает  | —        |
-| 4   | PostgreSQL                | Ожидает  | —        |
-| 5   | Authentication и Security | Ожидает  | —        |
-| 6   | TanStack Query            | Ожидает  | —        |
-| 7   | Zustand                   | Ожидает  | —        |
-| 8   | Redis и Cache             | Ожидает  | —        |
-| 9   | React Native и Expo       | Ожидает  | —        |
-| 10  | Background Jobs           | Ожидает  | —        |
-| 11  | Testing                   | Ожидает  | —        |
-| 12  | Docker и Load Balancing   | Ожидает  | —        |
-| 13  | CI/CD                     | Ожидает  | —        |
-| 14  | AWS                       | Ожидает  | —        |
-| 15  | Production Readiness      | Ожидает  | —        |
+| #   | Этап                      | Статус   | Завершён   |
+| --- | ------------------------- | -------- | ---------- |
+| 1   | Подготовка проекта        | Завершён | 2026-12-27 |
+| 2   | React и Next.js           | В работе | —          |
+| 3   | Fastify Backend           | Ожидает  | —          |
+| 4   | PostgreSQL                | Ожидает  | —          |
+| 5   | Authentication и Security | Ожидает  | —          |
+| 6   | TanStack Query            | Ожидает  | —          |
+| 7   | Zustand                   | Ожидает  | —          |
+| 8   | Redis и Cache             | Ожидает  | —          |
+| 9   | React Native и Expo       | Ожидает  | —          |
+| 10  | Background Jobs           | Ожидает  | —          |
+| 11  | Testing                   | Ожидает  | —          |
+| 12  | Docker и Load Balancing   | Ожидает  | —          |
+| 13  | CI/CD                     | Ожидает  | —          |
+| 14  | AWS                       | Ожидает  | —          |
+| 15  | Production Readiness      | Ожидает  | —          |
 
-## Текущий этап: 1. Подготовка проекта
+## Этап 1. Подготовка проекта — завершён (2026-12-27)
 
 ### Сделано
 
@@ -32,6 +32,7 @@
 - T1.2 `packages/config`: `@miniboard/config` с subpath exports (`eslint`, `prettier`, `tsconfig/base.json`), ESLint 10 flat config + typescript-eslint, Prettier 3, TS 6 strict preset; подключён к root; husky + lint-staged
 - T1.3 Пакеты-заготовки `@miniboard/contracts` и `@miniboard/api-client` (tsconfig extends `@miniboard/config`, `typecheck`), root-скрипты `lint`, `typecheck`, `format`, `format:check`; workspace protocol `workspace:*`
 - T1.4 Конвенции env: `.env.example` (только имена переменных, публичные `NEXT_PUBLIC_*`/`EXPO_PUBLIC_*`, серверные без префикса, секреты только в локальном `.env`), `.env` и `.env.*` игнорируются; добавлен `.husky/pre-push`
+- T1.5 GitHub Actions: PR #1 (`ci/github-actions`) — workflow `CI` на `pull_request`: `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `format:check`; CI зелёный, merge в `main` (`9b16f01`). Публичный репозиторий `Vardan-bg/MiniBoard`
 
 ### Задачи этапа
 
@@ -40,12 +41,33 @@
 - [x] T1.2 packages/config: tsconfig preset, ESLint (flat config), Prettier
 - [x] T1.3 Пакеты-заготовки packages/contracts и packages/api-client, общие скрипты
 - [x] T1.4 Конвенции env: .env.example, .gitignore для .env
-- [ ] T1.5 GitHub, feature-ветка + PR, минимальный CI (install, lint, typecheck)
+- [x] T1.5 GitHub, feature-ветка + PR, минимальный CI (install, lint, typecheck)
+- [x] Валидация этапа
+
+### Итог
+
+Этап 1 завершён и провалидирован. Переход к этапу 2.
+
+## Текущий этап: 2. React и Next.js (Web на mock-данных)
+
+### Сделано
+
+- (пока ничего)
+
+### Задачи этапа
+
+- [ ] T2.0 create-next-app в apps/web (TS, Tailwind, App Router), подключение к workspace, pnpm dev
+- [ ] T2.1 Маршруты/route groups: (auth)/login, (auth)/register, (app)/tasks, (app)/tasks/[id], (app)/stats, (app)/profile; общий shell с навигацией
+- [ ] T2.2 loading.tsx, error.tsx, not-found.tsx, Suspense; Server Components по умолчанию, объяснение каждого 'use client'
+- [ ] T2.3 mock-слой данных + локальные типы
+- [ ] T2.4 Список задач: фильтр, поиск, сортировка, пагинация через URL search params
+- [ ] T2.5 Формы login/register и создания/редактирования задачи: валидация, pending, error
+- [ ] T2.6 Адаптивность, базовая доступность (label, focus, семантика)
 - [ ] Валидация этапа
 
 ### Следующая задача
 
-T1.5 — GitHub Actions: workflow на PR (install, lint, typecheck), feature-ветка, зелёный CI, merge в `main`.
+T2.0 — create-next-app в apps/web, подключение к workspace, `pnpm dev`.
 
 ## Проблемы и открытые вопросы
 
@@ -56,11 +78,13 @@ T1.5 — GitHub Actions: workflow на PR (install, lint, typecheck), feature-в
 
 ## Журнал
 
-| Дата       | Событие                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------- |
-| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                              |
-| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                               |
-| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                     |
-| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3             |
-| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4     |
-| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5 |
+| Дата       | Событие                                                                                        |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                 |
+| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                  |
+| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                        |
+| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                |
+| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4        |
+| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5    |
+| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён |
+| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                     |
