@@ -1,6 +1,6 @@
 # Архитектура MiniBoard
 
-Статус: начальный (этап 1). Описывает целевую архитектуру и текущее состояние.
+Статус: этап 1 завершён. Описывает целевую архитектуру и текущее состояние.
 Обновляется при каждом существенном архитектурном изменении.
 Последнее обновление: 2026-12-27
 
@@ -25,16 +25,16 @@ Redis — кеш, распределённый rate limiting, очередь ф�
 
 ## 3. Компоненты
 
-| Компонент           | Где                 | Назначение                           | Статус                   |
-| ------------------- | ------------------- | ------------------------------------ | ------------------------ |
-| docs                | docs/               | план, архитектура, решения, прогресс | в работе                 |
-| packages/contracts  | packages/contracts  | Zod-схемы и типы для всех приложений | запланировано (этап 1/3) |
-| packages/api-client | packages/api-client | HTTP-клиент без React                | запланировано (этап 6)   |
-| packages/config     | packages/config     | tsconfig / eslint / prettier пресеты | запланировано (этап 1)   |
-| apps/web            | apps/web            | Next.js App Router                   | запланировано (этап 2)   |
-| apps/api            | apps/api            | Fastify REST API                     | запланировано (этап 3)   |
-| apps/mobile         | apps/mobile         | Expo приложение                      | запланировано (этап 9)   |
-| apps/worker         | apps/worker         | BullMQ worker                        | запланировано (этап 10)  |
+| Компонент           | Где                 | Назначение                           | Статус                            |
+| ------------------- | ------------------- | ------------------------------------ | --------------------------------- |
+| docs                | docs/               | план, архитектура, решения, прогресс | в работе                          |
+| packages/contracts  | packages/contracts  | Zod-схемы и типы для всех приложений | заготовка (реализация на этапе 3) |
+| packages/api-client | packages/api-client | HTTP-клиент без React                | заготовка (реализация на этапе 6) |
+| packages/config     | packages/config     | tsconfig / eslint / prettier пресеты | реализовано (этап 1)              |
+| apps/web            | apps/web            | Next.js App Router                   | запланировано (этап 2)            |
+| apps/api            | apps/api            | Fastify REST API                     | запланировано (этап 3)            |
+| apps/mobile         | apps/mobile         | Expo приложение                      | запланировано (этап 9)            |
+| apps/worker         | apps/worker         | BullMQ worker                        | запланировано (этап 10)           |
 
 ## 4. Границы пакетов
 
@@ -75,4 +75,4 @@ Redis — кеш, распределённый rate limiting, очередь ф�
 
 ## 9. Текущее состояние
 
-Этап 1 в работе: репозиторий и документы. Кода и приложений пока нет.
+Этап 1 завершён (2026-12-27): pnpm 12.31.0 workspace на Node 26 LTS; `@miniboard/config` (strict tsconfig, ESLint 10 flat config, Prettier 3); заготовки `@miniboard/contracts` и `@miniboard/api-client`; env-конвенции; husky + lint-staged; GitHub Actions на PR (install --frozen-lockfile, lint, typecheck, format:check). Приложений пока нет; следующий этап — 2 (web на mock-данных).
