@@ -52,11 +52,11 @@
 
 ### Сделано
 
-- (пока ничего)
+- T2.0 Каркас apps/web: Next.js 16.5.3 (App Router, Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3; `@miniboard/web` в workspace, tsconfig extends `@miniboard/config`, ESLint Next, скрипт typecheck (`next typegen && tsc --noEmit`); `pnpm lint` / `typecheck` / `format:check`, `next build` и `dev` (HTTP 200) зелёные; PR #2, CI зелёный (merge `8571b1f`). Хвосты T2.0 (в начале T2.1): убрать `"packageManager": "pnpm@10.22.0"` из `apps/web/package.json` и вложенный `apps/web/pnpm-workspace.yaml`
 
 ### Задачи этапа
 
-- [ ] T2.0 create-next-app в apps/web (TS, Tailwind, App Router), подключение к workspace, pnpm dev
+- [x] T2.0 create-next-app в apps/web (TS, Tailwind, App Router), подключение к workspace, pnpm dev
 - [ ] T2.1 Маршруты/route groups: (auth)/login, (auth)/register, (app)/tasks, (app)/tasks/[id], (app)/stats, (app)/profile; общий shell с навигацией
 - [ ] T2.2 loading.tsx, error.tsx, not-found.tsx, Suspense; Server Components по умолчанию, объяснение каждого 'use client'
 - [ ] T2.3 mock-слой данных + локальные типы
@@ -67,7 +67,7 @@
 
 ### Следующая задача
 
-T2.0 — create-next-app в apps/web, подключение к workspace, `pnpm dev`.
+T2.1 — route groups `(auth)`/`(app)`, общий shell с навигацией и заглушки страниц; первым коммитом — хвосты T2.0 (pnpm-конфиг).
 
 ## Проблемы и открытые вопросы
 
@@ -78,13 +78,14 @@ T2.0 — create-next-app в apps/web, подключение к workspace, `pnpm
 
 ## Журнал
 
-| Дата       | Событие                                                                                        |
-| ---------- | ---------------------------------------------------------------------------------------------- |
-| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                 |
-| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                  |
-| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                        |
-| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                |
-| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4        |
-| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5    |
-| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён |
-| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                     |
+| Дата       | Событие                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                                                              |
+| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                                                               |
+| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                                                                     |
+| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                                                             |
+| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4                                                     |
+| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5                                                 |
+| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён                                              |
+| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                                                                  |
+| 2026-12-27 | T2.0 принята: apps/web (Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5), PR #2, CI и build зелёные. Выдана T2.1; хвосты pnpm-конфига — в T2.1 |
