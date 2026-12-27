@@ -1,0 +1,77 @@
+# Архитектура MiniBoard
+
+Статус: начальный (этап 1). Описывает целевую архитектуру и текущее состояние.
+Обновляется при каждом существенном архитектурном изменении.
+Последнее обновление: 2026-12-27
+
+Статусы: реализовано · в работе · запланировано
+
+## 1. Обзор
+
+MiniBoard — менеджер личных задач (web + mobile) с одним REST API.
+Backend — модульный монолит Fastify. PostgreSQL — источник истины.
+Redis — кеш, распределённый rate limiting, очередь фоновых заданий.
+Файлы — через интерфейс FileStorage.
+
+## 2. Целевая схема
+
+    [Web: Next.js] ────┐
+                       ├──> [Nginx / внешний LB] ──> [Fastify API реплика 1]
+    [Mobile: Expo] ────┘                        └──> [Fastify API реплика 2]
+                                                         │        │        │
+                                                    [PostgreSQL] [Redis] [FileStorage]
+                                                                  │
+                                                             [Worker: BullMQ]
+
+## 3. Компоненты
+
+| Компонент | Где | Назначение | Статус |
+|---|---|---|---|
+| docs | docs/ | план, архитектура, решения, прогресс | в работе |
+| packages/contracts | packages/contracts | Zod-схемы и типы для всех приложений | запланировано (этап 1/3) |
+| packages/api-client | packages/api-client | HTTP-клиент без React | запланировано (этап 6) |
+| packages/config | packages/config | tsconfig / eslint / prettier пресеты | запланировано (этап 1) |
+| apps/web | apps/web | Next.js App Router | запланировано (этап 2) |
+| apps/api | apps/api | Fastify REST API | запланировано (этап 3) |
+| apps/mobile | apps/mobile | Expo приложение | запланировано (этап 9) |
+| apps/worker | apps/worker | BullMQ worker | запланировано (этап 10) |
+
+## 4. Границы пакетов
+
+- contracts: только схемы/типы; без серверных и Node-only зависимостей.
+- api-client: транспорт, нормализация ошибок; без React.
+- config: общие конфигурации инструментов.
+- apps не импортируют друг друга; общее выносится в packages только при реальной необходимости.
+
+## 5. Потоки
+
+- Web dev: браузер → Next.js (localhost:3000) → fetch к API (отдельный origin) с credentials; CORS allowlist.
+- Web prod-like/AWS: браузер → Nginx: статика/SSR → web, /api → upstream из двух API.
+- Mobile: приложение → API напрямую; токены в SecureStore; Authorization: Bearer.
+- Auth-детали: ADR-004, ADR-005, ADR-014.
+
+## 6. Модель данных (целевая, уточняется на этапе 4)
+
+- users: id, email (unique, нормализован), password_hash, display_name, avatar_key, created_at, updated_at.
+- sessions: id, user_id (FK cascade), refresh_token_hash, expires_at, revoked_at, created_at.
+- tasks: id, user_id (FK cascade), title, description, status, priority, due_date, created_at, updated_at.
+Точные типы, enum/check и индексы фиксируются в миграциях этапа 4 и переносятся сюда.
+
+## 7. Кеш, очереди, файлы (целевые)
+
+- Cache-aside для статистики; ключи с userId; TTL + jitter; инвалидация на мутациях.
+- Rate limiting в Redis.
+- BullMQ: очередь фоновых заданий; worker — отдельный процесс.
+- FileStorage: upload / getUrl / delete; драйверы local disk (dev, compose) и S3 (AWS).
+
+## 8. Окружения
+
+Одни образы и один код; различия только конфигурацией.
+- local dev: процессы pnpm dev + контейнеры PostgreSQL/Redis.
+- local prod-like: docker compose (nginx, api×2, web, worker, postgres, redis, storage).
+- AWS: EC2 с теми же образами из ECR, S3, CloudWatch; внешняя точка входа — Nginx (или ALB по ADR-008).
+Переменные окружения перечисляются в .env.example по мере появления.
+
+## 9. Текущее состояние
+
+Этап 1 в работе: репозиторий и документы. Кода и приложений пока нет.

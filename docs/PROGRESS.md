@@ -1,0 +1,52 @@
+# Прогресс обучения MiniBoard
+
+Обновляется по итогам валидации. Этап считается завершённым только после успешной проверки.
+Последнее обновление: 2026-12-27
+
+## Сводка этапов
+
+| # | Этап | Статус | Завершён |
+|---|---|---|---|
+| 1 | Подготовка проекта | В работе | — |
+| 2 | React и Next.js | Ожидает | — |
+| 3 | Fastify Backend | Ожидает | — |
+| 4 | PostgreSQL | Ожидает | — |
+| 5 | Authentication и Security | Ожидает | — |
+| 6 | TanStack Query | Ожидает | — |
+| 7 | Zustand | Ожидает | — |
+| 8 | Redis и Cache | Ожидает | — |
+| 9 | React Native и Expo | Ожидает | — |
+| 10 | Background Jobs | Ожидает | — |
+| 11 | Testing | Ожидает | — |
+| 12 | Docker и Load Balancing | Ожидает | — |
+| 13 | CI/CD | Ожидает | — |
+| 14 | AWS | Ожидает | — |
+| 15 | Production Readiness | Ожидает | — |
+
+## Текущий этап: 1. Подготовка проекта
+
+### Сделано
+- (пока ничего)
+
+### Задачи этапа
+- [ ] T1.0 Инициализация: перенос вне OneDrive, docs, git init, базовые файлы, первый коммит
+- [ ] T1.1 pnpm workspace: корневой package.json, pnpm-workspace.yaml, pnpm install
+- [ ] T1.2 packages/config: tsconfig preset, ESLint (flat config), Prettier
+- [ ] T1.3 Пакеты-заготовки packages/contracts и packages/api-client, общие скрипты
+- [ ] T1.4 Конвенции env: .env.example, .gitignore для .env
+- [ ] T1.5 GitHub, feature-ветка + PR, минимальный CI (install, lint, typecheck)
+- [ ] Валидация этапа
+
+### Следующая задача
+T1.0 — см. задание ментора.
+
+## Проблемы и открытые вопросы
+- Тип cookie topology — до этапа 5 (ADR-014).
+- Фоновая задача — до этапа 10.
+- Volume или MinIO — до этапа 12.
+- AWS: ALB/CloudFront/HTTPS — только по согласованию, этап 14.
+
+## Журнал
+| Дата | Событие |
+|---|---|
+| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0 |
