@@ -54,12 +54,13 @@
 
 - T2.0 Каркас apps/web: Next.js 16.5.3 (App Router, Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3; `@miniboard/web` в workspace, tsconfig extends `@miniboard/config`, ESLint Next, скрипт typecheck (`next typegen && tsc --noEmit`); `pnpm lint` / `typecheck` / `format:check`, `next build` и `dev` (HTTP 200) зелёные; PR #2, CI зелёный (merge `8571b1f`). Хвосты T2.0 (в начале T2.1): убрать `"packageManager": "pnpm@10.22.0"` из `apps/web/package.json` и вложенный `apps/web/pnpm-workspace.yaml`
 - T2.1 Маршруты и shell: route groups `(app)`/`(auth)`, общий layout с навигацией (`AppNav` — client component с `usePathname` под `Suspense`), заглушки `/tasks`, `/tasks/[id]` (`PageProps` + `Suspense` для `params`), `/stats`, `/profile`, `/login`, `/register`, redirect `/` → `/tasks`; хвосты T2.0 закрыты; `pnpm install`/`lint`/`typecheck`/`format:check`, `next build` и `dev` зелёные; PR #3 (`34c2b84`) merged. Хвосты T2.1 (в начале T2.2): перенести `login`/`register` внутрь `(auth)` и оформить `AuthLayout`; `<h1>` на `/tasks/[id]`; `description` метаданных (task manager, не message board); удалить локальную ветку `feat/t2.1-routes-shell`
+- T2.2 Tailwind v4 токены и темы: семантические CSS-переменные (`:root`/`.dark`) + `@theme inline` в `globals.css`, class-стратегия `@custom-variant dark`, `body` из токенов (Geist); inline-скрипт в `<head>` + `suppressHydrationWarning` (без FOUC), `ThemeToggle` (client, localStorage + `prefers-color-scheme`, плавный переход с `prefers-reduced-motion`), токены в shell/auth/app-nav; хвосты T2.1 закрыты (`login`/`register` в `(auth)`, `AuthLayout`, `<h1>` на `/tasks/[id]`, `description`); PR #4 (`5b3af3a`), CI зелёный; в браузере проверено: темы переключаются и сохраняются, 0 ошибок/предупреждений в консоли. Хвосты T2.2 (в начале T2.3): убрать дубль `localStorage.setItem` в `theme-toggle.tsx`, обернуть `setItem` в try/catch, `<h1>Task {id}</h1>`, `outline-2` у бренд-ссылки
 
 ### Задачи этапа
 
 - [x] T2.0 create-next-app в apps/web (TS, Tailwind, App Router), подключение к workspace, pnpm dev
 - [x] T2.1 Маршруты/route groups: (auth)/login, (auth)/register, (app)/tasks, (app)/tasks/[id], (app)/stats, (app)/profile; общий shell с навигацией
-- [ ] T2.2 Tailwind v4: дизайн-токены в `globals.css` (`@theme inline`), светлая/тёмная темы (класс `.dark`, переключатель, без вспышки)
+- [x] T2.2 Tailwind v4: дизайн-токены в `globals.css` (`@theme inline`), светлая/тёмная темы (класс `.dark`, переключатель, без вспышки)
 - [ ] T2.3 loading.tsx, error.tsx, not-found.tsx, Suspense; Server Components по умолчанию, объяснение каждого 'use client'
 - [ ] T2.4 mock-слой данных + локальные типы
 - [ ] T2.5 Список задач: фильтр, поиск, сортировка, пагинация через URL search params
@@ -69,7 +70,7 @@
 
 ### Следующая задача
 
-T2.2 — дизайн-токены Tailwind v4 и светлая/тёмная тема; первым коммитом — хвосты T2.1.
+T2.3 — loading.tsx, error.tsx, not-found.tsx, осознанные Suspense-границы; первым коммитом — хвосты T2.2.
 
 ## Проблемы и открытые вопросы
 
@@ -92,3 +93,4 @@ T2.2 — дизайн-токены Tailwind v4 и светлая/тёмная т
 | 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                                                                                        |
 | 2026-12-27 | T2.0 принята: apps/web (Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5), PR #2, CI и build зелёные. Выдана T2.1; хвосты pnpm-конфига — в T2.1                       |
 | 2026-12-28 | T2.1 принята с хвостами (login/register в (auth), h1 на /tasks/[id], description) — фикс первым коммитом T2.2. Выдана T2.2: Tailwind-токены и светлая/тёмная темы |
+| 2026-12-28 | T2.2 принята: Tailwind-токены, светлая/тёмная тема, переключатель без FOUC; PR #4, CI и браузерная проверка зелёные. Выдана T2.3; хвосты — в T2.3                 |

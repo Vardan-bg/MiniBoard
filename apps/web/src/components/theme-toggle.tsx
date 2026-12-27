@@ -27,11 +27,12 @@ export default function ThemeToggle() {
 
   function toggleTheme() {
     const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-
-    localStorage.setItem(THEME_KEY, nextTheme);
     const root = document.documentElement;
 
-    localStorage.setItem(THEME_KEY, nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {}
+
     window.clearTimeout(transitionTimeout);
     root.classList.add('theme-transitioning');
     root.classList.toggle('dark', nextTheme === 'dark');

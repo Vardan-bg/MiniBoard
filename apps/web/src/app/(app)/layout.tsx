@@ -11,7 +11,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center justify-between gap-3">
             <Link
               href="/tasks"
-              className="text-xl font-bold tracking-tight text-foreground focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="text-xl font-bold tracking-tight text-foreground focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-2"
             >
               MiniBoard
             </Link>
@@ -19,7 +19,15 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           </div>
 
           <Suspense
-            fallback={<div aria-hidden="true" className="mt-4 h-10 rounded-lg bg-muted md:h-32" />}
+            fallback={
+              <div role="status" className="mt-4">
+                <span className="sr-only">Loading navigation…</span>
+                <div
+                  aria-hidden="true"
+                  className="h-10 rounded-lg bg-muted motion-safe:animate-pulse md:h-32"
+                />
+              </div>
+            }
           >
             <AppNav />
           </Suspense>
