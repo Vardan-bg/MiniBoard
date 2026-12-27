@@ -1,0 +1,13 @@
+{
+  "name": "@miniboard/api-client",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "API client for interacting with the MiniBoard backend",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@miniboard/config": "workspace:*"
+  }
+}

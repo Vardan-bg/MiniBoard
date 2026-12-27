@@ -1,0 +1,13 @@
+{
+  "name": "@miniboard/contracts",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "Shared contracts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@miniboard/config": "workspace:*"
+  }
+}

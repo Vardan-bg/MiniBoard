@@ -29,12 +29,13 @@
 
 - T1.0 Инициализация: проект вне OneDrive, docs, git init, базовые файлы, первый коммит (`2e8498f`)
 - T1.1 pnpm workspace: `package.json` (`private`, `engines`, `packageManager: pnpm@12.31.0`), `pnpm-workspace.yaml` (`apps/*`, `packages/*`), lockfile, установка через pnpm 12
+- T1.2 `packages/config`: `@miniboard/config` с subpath exports (`eslint`, `prettier`, `tsconfig/base.json`), ESLint 10 flat config + typescript-eslint, Prettier 3, TS 6 strict preset; подключён к root; husky + lint-staged
 
 ### Задачи этапа
 
 - [x] T1.0 Инициализация: перенос вне OneDrive, docs, git init, базовые файлы, первый коммит
 - [x] T1.1 pnpm workspace: корневой package.json, pnpm-workspace.yaml, pnpm install
-- [ ] T1.2 packages/config: tsconfig preset, ESLint (flat config), Prettier
+- [x] T1.2 packages/config: tsconfig preset, ESLint (flat config), Prettier
 - [ ] T1.3 Пакеты-заготовки packages/contracts и packages/api-client, общие скрипты
 - [ ] T1.4 Конвенции env: .env.example, .gitignore для .env
 - [ ] T1.5 GitHub, feature-ветка + PR, минимальный CI (install, lint, typecheck)
@@ -42,7 +43,7 @@
 
 ### Следующая задача
 
-T1.2 — `packages/config`: tsconfig preset, ESLint flat config, Prettier, subpath exports.
+T1.3 — пакеты-заготовки `packages/contracts` и `packages/api-client`, общие скрипты в корне.
 
 ## Проблемы и открытые вопросы
 
@@ -53,8 +54,9 @@ T1.2 — `packages/config`: tsconfig preset, ESLint flat config, Prettier, subpa
 
 ## Журнал
 
-| Дата       | Событие                                                                 |
-| ---------- | ----------------------------------------------------------------------- |
-| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0          |
-| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1           |
-| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2 |
+| Дата       | Событие                                                                         |
+| ---------- | ------------------------------------------------------------------------------- |
+| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                  |
+| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                   |
+| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2         |
+| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3 |

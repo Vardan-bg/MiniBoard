@@ -204,6 +204,12 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
+  packages/api-client:
+    devDependencies:
+      '@miniboard/config':
+        specifier: workspace:*
+        version: link:../config
+
   packages/config:
     dependencies:
       '@eslint/js':
@@ -218,6 +224,12 @@ importers:
       typescript-eslint:
         specifier: ^8.77.0
         version: 8.77.0(eslint@10.17.0)(typescript@6.0.3)
+
+  packages/contracts:
+    devDependencies:
+      '@miniboard/config':
+        specifier: workspace:*
+        version: link:../config
 
 packages:
 
