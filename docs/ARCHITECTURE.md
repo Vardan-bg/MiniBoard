@@ -1,6 +1,6 @@
 # Архитектура MiniBoard
 
-Статус: этап 1 завершён. Описывает целевую архитектуру и текущее состояние.
+Статус: этап 1 завершён, этап 2 в работе. Описывает целевую архитектуру и текущее состояние.
 Обновляется при каждом существенном архитектурном изменении.
 Последнее обновление: 2026-12-27
 
@@ -31,7 +31,7 @@ Redis — кеш, распределённый rate limiting, очередь ф�
 | packages/contracts  | packages/contracts  | Zod-схемы и типы для всех приложений | заготовка (реализация на этапе 3) |
 | packages/api-client | packages/api-client | HTTP-клиент без React                | заготовка (реализация на этапе 6) |
 | packages/config     | packages/config     | tsconfig / eslint / prettier пресеты | реализовано (этап 1)              |
-| apps/web            | apps/web            | Next.js App Router                   | запланировано (этап 2)            |
+| apps/web            | apps/web            | Next.js App Router                   | в работе (этап 2)                 |
 | apps/api            | apps/api            | Fastify REST API                     | запланировано (этап 3)            |
 | apps/mobile         | apps/mobile         | Expo приложение                      | запланировано (этап 9)            |
 | apps/worker         | apps/worker         | BullMQ worker                        | запланировано (этап 10)           |
@@ -75,4 +75,4 @@ Redis — кеш, распределённый rate limiting, очередь ф�
 
 ## 9. Текущее состояние
 
-Этап 1 завершён (2026-12-27): pnpm 12.31.0 workspace на Node 26 LTS; `@miniboard/config` (strict tsconfig, ESLint 10 flat config, Prettier 3); заготовки `@miniboard/contracts` и `@miniboard/api-client`; env-конвенции; husky + lint-staged; GitHub Actions на PR (install --frozen-lockfile, lint, typecheck, format:check). Приложений пока нет; следующий этап — 2 (web на mock-данных).
+Этап 1 завершён (2026-12-27): pnpm 12.31.0 workspace на Node 26 LTS; `@miniboard/config` (strict tsconfig, ESLint 10 flat config, Prettier 3); заготовки `@miniboard/contracts` и `@miniboard/api-client`; env-конвенции; husky + lint-staged; GitHub Actions на PR (install --frozen-lockfile, lint, typecheck, format:check). Этап 2 в работе: каркас apps/web — Next.js 16.5.3 (App Router, Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3; маршруты и mock-слой данных — T2.1+.
