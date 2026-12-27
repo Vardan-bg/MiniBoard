@@ -25,16 +25,16 @@ Redis — кеш, распределённый rate limiting, очередь ф�
 
 ## 3. Компоненты
 
-| Компонент | Где | Назначение | Статус |
-|---|---|---|---|
-| docs | docs/ | план, архитектура, решения, прогресс | в работе |
-| packages/contracts | packages/contracts | Zod-схемы и типы для всех приложений | запланировано (этап 1/3) |
-| packages/api-client | packages/api-client | HTTP-клиент без React | запланировано (этап 6) |
-| packages/config | packages/config | tsconfig / eslint / prettier пресеты | запланировано (этап 1) |
-| apps/web | apps/web | Next.js App Router | запланировано (этап 2) |
-| apps/api | apps/api | Fastify REST API | запланировано (этап 3) |
-| apps/mobile | apps/mobile | Expo приложение | запланировано (этап 9) |
-| apps/worker | apps/worker | BullMQ worker | запланировано (этап 10) |
+| Компонент           | Где                 | Назначение                           | Статус                   |
+| ------------------- | ------------------- | ------------------------------------ | ------------------------ |
+| docs                | docs/               | план, архитектура, решения, прогресс | в работе                 |
+| packages/contracts  | packages/contracts  | Zod-схемы и типы для всех приложений | запланировано (этап 1/3) |
+| packages/api-client | packages/api-client | HTTP-клиент без React                | запланировано (этап 6)   |
+| packages/config     | packages/config     | tsconfig / eslint / prettier пресеты | запланировано (этап 1)   |
+| apps/web            | apps/web            | Next.js App Router                   | запланировано (этап 2)   |
+| apps/api            | apps/api            | Fastify REST API                     | запланировано (этап 3)   |
+| apps/mobile         | apps/mobile         | Expo приложение                      | запланировано (этап 9)   |
+| apps/worker         | apps/worker         | BullMQ worker                        | запланировано (этап 10)  |
 
 ## 4. Границы пакетов
 
@@ -55,7 +55,7 @@ Redis — кеш, распределённый rate limiting, очередь ф�
 - users: id, email (unique, нормализован), password_hash, display_name, avatar_key, created_at, updated_at.
 - sessions: id, user_id (FK cascade), refresh_token_hash, expires_at, revoked_at, created_at.
 - tasks: id, user_id (FK cascade), title, description, status, priority, due_date, created_at, updated_at.
-Точные типы, enum/check и индексы фиксируются в миграциях этапа 4 и переносятся сюда.
+  Точные типы, enum/check и индексы фиксируются в миграциях этапа 4 и переносятся сюда.
 
 ## 7. Кеш, очереди, файлы (целевые)
 
@@ -67,10 +67,11 @@ Redis — кеш, распределённый rate limiting, очередь ф�
 ## 8. Окружения
 
 Одни образы и один код; различия только конфигурацией.
+
 - local dev: процессы pnpm dev + контейнеры PostgreSQL/Redis.
 - local prod-like: docker compose (nginx, api×2, web, worker, postgres, redis, storage).
 - AWS: EC2 с теми же образами из ECR, S3, CloudWatch; внешняя точка входа — Nginx (или ALB по ADR-008).
-Переменные окружения перечисляются в .env.example по мере появления.
+  Переменные окружения перечисляются в .env.example по мере появления.
 
 ## 9. Текущее состояние
 

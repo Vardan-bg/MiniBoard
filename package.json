@@ -1,8 +1,31 @@
 {
   "name": "miniboard",
+  "private": true,
+  "engines": {
+    "node": ">=26 <27"
+  },
   "packageManager": "pnpm@12.31.0",
   "version": "1.0.0",
   "description": "MiniBoard project",
   "author": "Tanches",
-  "license": "MIT"
+  "license": "MIT",
+  "prettier": "@miniboard/config/prettier",
+  "lint-staged": {
+    "*.{js,cjs,mjs,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,jsonc,md,mdx,yml,yaml,css,scss,html}": "prettier --write"
+  },
+  "devDependencies": {
+    "@miniboard/config": "workspace:*",
+    "eslint": "^10.17.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "prepare": "husky"
+  }
 }

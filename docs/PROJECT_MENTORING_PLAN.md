@@ -16,21 +16,21 @@ Frontend + Node.js.
 
 ## 2. Стек
 
-| Слой | Технологии |
-|---|---|
-| Web | Next.js (App Router), React, TypeScript, Tailwind CSS |
-| Mobile | React Native, Expo, Expo Router, NativeWind, EAS Build |
-| Server state | TanStack Query |
-| Client/UI state | Zustand (только UI; фильтры списка — в URL) |
-| Backend | Node.js, Fastify, TypeScript, Zod, Pino, OpenAPI из Zod |
-| DB | PostgreSQL, Drizzle ORM, SQL, миграции |
-| Cache / queues | Redis, BullMQ |
-| Storage | Интерфейс FileStorage: local disk (dev) → S3 (AWS) |
-| Monorepo | pnpm workspaces, TypeScript, ESLint, Prettier |
-| Tests | Vitest, React Testing Library, fastify.inject, Playwright, k6 |
-| Infra | Docker, Docker Compose, Nginx |
-| CI/CD | GitHub Actions, ECR, IAM OIDC |
-| Cloud | EC2, S3, ECR, IAM, CloudWatch; опционально CloudFront / ALB |
+| Слой            | Технологии                                                    |
+| --------------- | ------------------------------------------------------------- |
+| Web             | Next.js (App Router), React, TypeScript, Tailwind CSS         |
+| Mobile          | React Native, Expo, Expo Router, NativeWind, EAS Build        |
+| Server state    | TanStack Query                                                |
+| Client/UI state | Zustand (только UI; фильтры списка — в URL)                   |
+| Backend         | Node.js, Fastify, TypeScript, Zod, Pino, OpenAPI из Zod       |
+| DB              | PostgreSQL, Drizzle ORM, SQL, миграции                        |
+| Cache / queues  | Redis, BullMQ                                                 |
+| Storage         | Интерфейс FileStorage: local disk (dev) → S3 (AWS)            |
+| Monorepo        | pnpm workspaces, TypeScript, ESLint, Prettier                 |
+| Tests           | Vitest, React Testing Library, fastify.inject, Playwright, k6 |
+| Infra           | Docker, Docker Compose, Nginx                                 |
+| CI/CD           | GitHub Actions, ECR, IAM OIDC                                 |
+| Cloud           | EC2, S3, ECR, IAM, CloudWatch; опционально CloudFront / ALB   |
 
 Актуальные версии пакетов фиксируются в lockfile и package.json по мере подключения.
 
@@ -88,6 +88,7 @@ Frontend + Node.js.
 .env и .env.example, `.gitattributes`/LF, `.editorconfig`, базовый CI.
 Результат: monorepo без приложений, с рабочими install / lint / typecheck и зелёным CI на PR.
 Критерии:
+
 - [ ] Репозиторий git, ветка main; работа через feature-ветки и осмысленные коммиты.
 - [ ] `pnpm-workspace.yaml` покрывает `apps/*` и `packages/*`; корневой `package.json`: private, packageManager, engines; `.nvmrc` с актуальной LTS.
 - [ ] `.gitignore` исключает node_modules, артефакты сборки, .env*, coverage, MENTOR.md; `.env.example` содержит только имена переменных; секретов в истории нет.
@@ -105,6 +106,7 @@ Frontend + Node.js.
 формы, Suspense, loading/error/not-found, Tailwind, адаптивность, базовая доступность.
 Результат: `apps/web` на Next.js + TS + Tailwind, данные из локального mock-модуля.
 Критерии:
+
 - [ ] Маршруты: /login, /register, /(app)/tasks, /(app)/tasks/[id] или модалка, /(app)/stats, /(app)/profile; общий layout с навигацией.
 - [ ] Есть loading.tsx, error.tsx, not-found.tsx; Suspense используется осознанно.
 - [ ] Server Components по умолчанию; `'use client'` только при необходимости, в каждом случае умеешь объяснить.
@@ -120,6 +122,7 @@ Frontend + Node.js.
 единый формат ошибок, request id, Pino, CORS, fastify.inject.
 Результат: `apps/api` с in-memory репозиторием, Swagger UI, /health и тестом.
 Критерии:
+
 - [ ] `buildApp()` отделён от `listen()`; корректное закрытие.
 - [ ] Модульная структура (health, tasks), маршруты как плагины.
 - [ ] Zod-схемы params/query/body и типобезопасные хендлеры; OpenAPI в /docs генерируется из схем.
@@ -136,6 +139,7 @@ Frontend + Node.js.
 транзакции, EXPLAIN ANALYZE, пул соединений.
 Результат: посты/tasks в PostgreSQL, чистая БД поднимается миграциями.
 Критерии:
+
 - [ ] Postgres для разработки (docker compose или локально), DATABASE_URL в env, инструкция запуска.
 - [ ] Drizzle-схема users, tasks: NOT NULL, UNIQUE, CHECK/enum статуса и приоритета, FK tasks.user_id → users.id ON DELETE CASCADE.
 - [ ] Индексы под реальные запросы списка (user_id; комбинации со status/due_date), каждый умеешь обосновать.
@@ -153,6 +157,7 @@ HttpOnly/Secure/SameSite cookies, CSRF, CORS с credentials, SecureStore (реа
 ownership, rate limiting, XSS, загрузка файлов.
 Результат: полноценная авторизация для web, единая модель пользователя для обоих клиентов.
 Критерии:
+
 - [ ] users: email нормализован и уникален, password_hash (Argon2id, параметры обоснованы).
 - [ ] Эндпоинты: POST /auth/register, /auth/login, /auth/refresh, /auth/logout; отзыв и просмотр сессий.
 - [ ] Access — JWT с коротким TTL (sub, sid); refresh — случайный opaque, в БД хэш; при refresh ротация; повторное использование старого → отзыв семейства.
@@ -172,6 +177,7 @@ ownership, rate limiting, XSS, загрузка файлов.
 staleTime, gcTime, пагинация, SSR/hydration, обработка 401.
 Результат: mock-слой удалён; все экраны берут данные из API.
 Критерии:
+
 - [ ] packages/contracts: Zod-схемы и типы задач, auth, статистики, параметров списка; используются в api и web.
 - [ ] packages/api-client: fetch-обёртка (baseUrl, credentials, нормализация ошибок) без React.
 - [ ] QueryClientProvider; решение по server prefetch/HydrationBoundary принято и объяснено.
@@ -190,6 +196,7 @@ staleTime, gcTime, пагинация, SSR/hydration, обработка 401.
 Темы: store, селекторы, actions, persist, version/migrate, URL как состояние.
 Результат: UI-состояние в Zustand, фильтры списка в URL.
 Критерии:
+
 - [ ] Zustand только для UI: модалки, sidebar, toast-очередь, тема, черновики.
 - [ ] Фильтры/поиск/сортировка/страница — в searchParams, парсятся Zod-схемой из contracts; смена фильтра сбрасывает страницу на 1; работают back/forward и ссылки.
 - [ ] Селекторы не вызывают лишних ререндеров.
@@ -204,6 +211,7 @@ staleTime, gcTime, пагинация, SSR/hydration, обработка 401.
 cache stampede и single-flight, negative caching, eviction, distributed rate limiting.
 Результат: статистика кешируется в Redis, лимиты общие для всех инстансов API.
 Критерии:
+
 - [ ] Redis в dev-инфраструктуре; подключение через env; graceful close.
 - [ ] Cache-aside для GET /stats (и при необходимости task detail); ключ включает userId; TTL с jitter.
 - [ ] Инвалидация при create/update/delete/смене статуса; после мутации старое значение не возвращается.
@@ -220,6 +228,7 @@ cache stampede и single-flight, negative caching, eviction, distributed rate li
 Темы: Expo, Expo Router, NativeWind, SecureStore, переиспользование packages, TanStack Query, списки, EAS Build.
 Результат: `apps/mobile` с login/register, списком и формой задачи, профилем и статистикой.
 Критерии:
+
 - [ ] Expo + TS + Expo Router + NativeWind; запускается в dev build / Expo Go.
 - [ ] Экраны: login, register, список (фильтр, поиск, пагинация, pull-to-refresh), форма задачи, профиль/статистика.
 - [ ] Токены только в SecureStore; обновление на 401; ничего не хранится в AsyncStorage.
@@ -234,6 +243,7 @@ cache stampede и single-flight, negative caching, eviction, distributed rate li
 Темы: Queue/Worker, Redis-соединение воркера, retry/backoff, идемпотентность, статус задания, graceful shutdown.
 Результат: `apps/worker` обрабатывает задание, API отдаёт его статус.
 Критерии:
+
 - [ ] Выбранная задача согласована (отчёт по задачам, сводка, пересчёт кеша и т.п.).
 - [ ] `apps/worker` — отдельный процесс; корректное завершение по SIGTERM.
 - [ ] Задание ставится из API, jobId возвращается клиенту, статус читается через API.
@@ -249,6 +259,7 @@ cache stampede и single-flight, negative caching, eviction, distributed rate li
 Темы: Vitest, RTL, fastify.inject, тесты с реальными PG/Redis, изоляция, Playwright, моки на границах.
 Результат: unit, integration и E2E тесты.
 Критерии:
+
 - [ ] Unit: сервисы/утилиты/схемы.
 - [ ] Integration API на реальных PG и Redis; миграции; изоляция между тестами.
 - [ ] Web: RTL для форм и ключевых компонентов.
@@ -263,6 +274,7 @@ cache stampede и single-flight, negative caching, eviction, distributed rate li
 liveness/readiness, graceful shutdown, отказ реплики, перегрузка.
 Результат: `docker compose up` поднимает nginx, 2×api, web, worker, postgres, redis, storage.
 Критерии:
+
 - [ ] Dockerfile для api, worker, web: multi-stage, non-root, только prod-зависимости, Next standalone.
 - [ ] compose: postgres, redis, api×2 из одного образа, worker, web, nginx, storage (volume или MinIO).
 - [ ] Nginx: /api → upstream из двух api (round robin), X-Forwarded-*, таймауты, лимит тела запроса.
@@ -282,6 +294,7 @@ liveness/readiness, graceful shutdown, отказ реплики, перегру
 IAM OIDC, deploy, health check, rollback, expand/contract миграции.
 Результат: автоматизированные build → push → deploy.
 Критерии:
+
 - [ ] PR: lint, typecheck, unit+integration, build, e2e.
 - [ ] main: сборка и push образов с immutable тегом (git sha) и фиксацией digest; latest не источник деплоя.
 - [ ] Кеширование слоёв Docker в CI.
@@ -297,6 +310,7 @@ IAM OIDC, deploy, health check, rollback, expand/contract миграции.
 CloudFront и ALB (опционально), стоимость и удаление ресурсов.
 Результат: приложение доступно на EC2, файлы в S3, логи в CloudWatch.
 Критерии:
+
 - [ ] До создания ресурсов: Budgets и алерты, проверены актуальные условия Free Tier, известен план удаления.
 - [ ] EC2 с Docker, swap и лимитами памяти; те же compose/образы из ECR.
 - [ ] FileStorage S3-драйвер: приватный бакет, доступ через presigned URL или API; IAM instance role least privilege; переключение только env.
@@ -311,6 +325,7 @@ CloudFront и ALB (опционально), стоимость и удалени
 Темы: структурированные логи и request id, Sentry, метрики, k6, профилирование, БД и Redis,
 сценарии восстановления, security review.
 Критерии:
+
 - [ ] Request id сквозной (web → api → worker); логи JSON без секретов и PII.
 - [ ] Sentry в api (web/mobile опционально): release/env, scrubbing.
 - [ ] k6-сценарий нагрузки; результаты (RPS, p95, cache hit) и найденное узкое место.
