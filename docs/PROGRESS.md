@@ -1,7 +1,7 @@
 # Прогресс обучения MiniBoard
 
 Обновляется по итогам валидации. Этап считается завершённым только после успешной проверки.
-Последнее обновление: 2026-12-27
+Последнее обновление: 2026-12-28
 
 ## Сводка этапов
 
@@ -53,21 +53,23 @@
 ### Сделано
 
 - T2.0 Каркас apps/web: Next.js 16.5.3 (App Router, Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3; `@miniboard/web` в workspace, tsconfig extends `@miniboard/config`, ESLint Next, скрипт typecheck (`next typegen && tsc --noEmit`); `pnpm lint` / `typecheck` / `format:check`, `next build` и `dev` (HTTP 200) зелёные; PR #2, CI зелёный (merge `8571b1f`). Хвосты T2.0 (в начале T2.1): убрать `"packageManager": "pnpm@10.22.0"` из `apps/web/package.json` и вложенный `apps/web/pnpm-workspace.yaml`
+- T2.1 Маршруты и shell: route groups `(app)`/`(auth)`, общий layout с навигацией (`AppNav` — client component с `usePathname` под `Suspense`), заглушки `/tasks`, `/tasks/[id]` (`PageProps` + `Suspense` для `params`), `/stats`, `/profile`, `/login`, `/register`, redirect `/` → `/tasks`; хвосты T2.0 закрыты; `pnpm install`/`lint`/`typecheck`/`format:check`, `next build` и `dev` зелёные; PR #3 (`34c2b84`) merged. Хвосты T2.1 (в начале T2.2): перенести `login`/`register` внутрь `(auth)` и оформить `AuthLayout`; `<h1>` на `/tasks/[id]`; `description` метаданных (task manager, не message board); удалить локальную ветку `feat/t2.1-routes-shell`
 
 ### Задачи этапа
 
 - [x] T2.0 create-next-app в apps/web (TS, Tailwind, App Router), подключение к workspace, pnpm dev
-- [ ] T2.1 Маршруты/route groups: (auth)/login, (auth)/register, (app)/tasks, (app)/tasks/[id], (app)/stats, (app)/profile; общий shell с навигацией
-- [ ] T2.2 loading.tsx, error.tsx, not-found.tsx, Suspense; Server Components по умолчанию, объяснение каждого 'use client'
-- [ ] T2.3 mock-слой данных + локальные типы
-- [ ] T2.4 Список задач: фильтр, поиск, сортировка, пагинация через URL search params
-- [ ] T2.5 Формы login/register и создания/редактирования задачи: валидация, pending, error
-- [ ] T2.6 Адаптивность, базовая доступность (label, focus, семантика)
+- [x] T2.1 Маршруты/route groups: (auth)/login, (auth)/register, (app)/tasks, (app)/tasks/[id], (app)/stats, (app)/profile; общий shell с навигацией
+- [ ] T2.2 Tailwind v4: дизайн-токены в `globals.css` (`@theme inline`), светлая/тёмная темы (класс `.dark`, переключатель, без вспышки)
+- [ ] T2.3 loading.tsx, error.tsx, not-found.tsx, Suspense; Server Components по умолчанию, объяснение каждого 'use client'
+- [ ] T2.4 mock-слой данных + локальные типы
+- [ ] T2.5 Список задач: фильтр, поиск, сортировка, пагинация через URL search params
+- [ ] T2.6 Формы login/register и создания/редактирования задачи: валидация, pending, error
+- [ ] T2.7 Адаптивность, базовая доступность (label, focus, семантика)
 - [ ] Валидация этапа
 
 ### Следующая задача
 
-T2.1 — route groups `(auth)`/`(app)`, общий shell с навигацией и заглушки страниц; первым коммитом — хвосты T2.0 (pnpm-конфиг).
+T2.2 — дизайн-токены Tailwind v4 и светлая/тёмная тема; первым коммитом — хвосты T2.1.
 
 ## Проблемы и открытые вопросы
 
@@ -78,14 +80,15 @@ T2.1 — route groups `(auth)`/`(app)`, общий shell с навигацией
 
 ## Журнал
 
-| Дата       | Событие                                                                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                                                              |
-| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                                                               |
-| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                                                                     |
-| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                                                             |
-| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4                                                     |
-| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5                                                 |
-| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён                                              |
-| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                                                                  |
-| 2026-12-27 | T2.0 принята: apps/web (Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5), PR #2, CI и build зелёные. Выдана T2.1; хвосты pnpm-конфига — в T2.1 |
+| Дата       | Событие                                                                                                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                                                                                    |
+| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                                                                                     |
+| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                                                                                           |
+| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                                                                                   |
+| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4                                                                           |
+| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5                                                                       |
+| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён                                                                    |
+| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                                                                                        |
+| 2026-12-27 | T2.0 принята: apps/web (Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5), PR #2, CI и build зелёные. Выдана T2.1; хвосты pnpm-конфига — в T2.1                       |
+| 2026-12-28 | T2.1 принята с хвостами (login/register в (auth), h1 на /tasks/[id], description) — фикс первым коммитом T2.2. Выдана T2.2: Tailwind-токены и светлая/тёмная темы |

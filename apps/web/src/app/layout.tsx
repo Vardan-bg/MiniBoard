@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: 'MiniBoard', template: '%s · MiniBoard' },
-  description: 'MiniBoard is a simple and lightweight message board',
+  description: 'A simple personal task manager',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

@@ -10,5 +10,5 @@ export default function TaskPage(props: PageProps<'/tasks/[id]'>) {
 
 async function TaskDetails({ pageProps }: { pageProps: PageProps<'/tasks/[id]'> }) {
   const { id } = await pageProps.params;
-  return <div>{id}</div>;
+  return <h1>{id}</h1>;
 }

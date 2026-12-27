@@ -2,7 +2,7 @@
 
 Статус: этап 1 завершён, этап 2 в работе. Описывает целевую архитектуру и текущее состояние.
 Обновляется при каждом существенном архитектурном изменении.
-Последнее обновление: 2026-12-27
+Последнее обновление: 2026-12-28
 
 Статусы: реализовано · в работе · запланировано
 
@@ -75,4 +75,4 @@ Redis — кеш, распределённый rate limiting, очередь ф�
 
 ## 9. Текущее состояние
 
-Этап 1 завершён (2026-12-27): pnpm 12.31.0 workspace на Node 26 LTS; `@miniboard/config` (strict tsconfig, ESLint 10 flat config, Prettier 3); заготовки `@miniboard/contracts` и `@miniboard/api-client`; env-конвенции; husky + lint-staged; GitHub Actions на PR (install --frozen-lockfile, lint, typecheck, format:check). Этап 2 в работе: каркас apps/web — Next.js 16.5.3 (App Router, Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3; маршруты и mock-слой данных — T2.1+.
+Этап 1 завершён (2026-12-27): pnpm 12.31.0 workspace на Node 26 LTS; `@miniboard/config` (strict tsconfig, ESLint 10 flat config, Prettier 3); заготовки `@miniboard/contracts` и `@miniboard/api-client`; env-конвенции; husky + lint-staged; GitHub Actions на PR (install --frozen-lockfile, lint, typecheck, format:check). Этап 2 в работе: каркас apps/web — Next.js 16.5.3 (App Router, Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3; route groups `(auth)`/`(app)`, общий shell с навигацией и заглушки страниц; дальше — дизайн-токены Tailwind и светлая/тёмная темы, mock-слой данных.
