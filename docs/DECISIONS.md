@@ -125,6 +125,15 @@
 - Вариант B: same-origin и в dev через прокси Next.js rewrite на API: cookie SameSite=Lax, CSRF проще, но появляется прокси-слой в dev.
 - Критерий выбора: решение фиксируется здесь до реализации этапа 5; код должен работать в prod-режиме same-origin.
 
+## ADR-015. Инструменты monorepo и версии
+
+Статус: Принято · 2026-12-27
+
+- Контекст: нужен единый строгий тулинг для всех пакетов и зелёный CI с первого этапа.
+- Решение: pnpm 12.31.0 (`packageManager`, `workspace:*`), Node 26 LTS (`.nvmrc`, `engines >=26 <27`), TypeScript 6.0.3 (typescript-eslint 8.77 не поддерживает TS 7), ESLint 10 flat config + typescript-eslint, Prettier 3; общие пресеты в `@miniboard/config`; husky + lint-staged + pre-push; CI на PR: install --frozen-lockfile, lint, typecheck, format:check.
+- Альтернативы: TS 7 (пока не поддержан typescript-eslint), legacy `.eslintrc`, конфиги в каждом пакете.
+- Последствия: один lockfile и единые правила; обновление TS после поддержки в typescript-eslint.
+
 ## Открытые решения
 
 - Фоновая задача для этапа 10 (отчёт, сводка, пересчёт кеша).
