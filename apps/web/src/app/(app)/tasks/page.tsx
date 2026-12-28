@@ -1,17 +1,16 @@
 import { Suspense } from 'react';
 
-import { getTasks } from '@/lib/mock/repository';
 import TaskList from './_components/task-list';
 import { TaskListSkeleton } from './_components/task-list-skeleton';
 
-export default function TasksPage() {
-  const tasksPromise = getTasks();
-
+export default function TasksPage({ searchParams }: PageProps<'/tasks'>) {
   return (
     <>
-      <h1 className="text-2xl font-semibold">Tasks</h1>
+      <header>
+        <h1 className="text-2xl font-semibold">Tasks</h1>
+      </header>
       <Suspense fallback={<TaskListSkeleton />}>
-        <TaskList tasksPromise={tasksPromise} />
+        <TaskList searchParams={searchParams} />
       </Suspense>
     </>
   );

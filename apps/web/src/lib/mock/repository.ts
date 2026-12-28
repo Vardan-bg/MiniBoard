@@ -1,14 +1,23 @@
 import { mockTasks, mockUser } from './data';
-import type { Task, TaskStats, User } from './type';
+import type { Task, TaskPriority, TaskStats, User } from './type';
+import { PAGE_SIZE, type TaskListQuery } from '@/lib/tasks/list-params';
 
 const MOCK_DELAY_MS = 300;
 
-// Задержка только для mock, убрать при переходе на API — чтобы увидеть loading.tsx.
+export interface TaskPageResult {
+  items: Task[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+// Mock-only delay; remove when switching to the API so loading.tsx is visible.
 function delay(ms: number = MOCK_DELAY_MS): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-// Локальная дата в формате YYYY-MM-DD (не toISOString — он даёт UTC и может сдвинуть день).
+// Local date in YYYY-MM-DD format (not toISOString, which uses UTC and can shift the day).
 function getToday(): string {
   const now = new Date();
   const year = now.getFullYear();
@@ -45,4 +54,65 @@ export async function getTaskStats(): Promise<TaskStats> {
 export async function getCurrentUser(): Promise<User> {
   await delay();
   return mockUser;
+}
+
+export async function getTasksPage(query: TaskListQuery): Promise<TaskPageResult> {
+  await delay();
+
+  const normalizedQuery = query.q.toLowerCase();
+
+  const filtered = mockTasks.filter((task) => {
+    if (query.status && task.status !== query.status) return false;
+    if (query.priority && task.priority !== query.priority) return false;
+
+    const text = `${task.title} ${task.description ?? ''}`.toLowerCase();
+    return text.includes(normalizedQuery);
+  });
+
+  const priorityOrder: Record<TaskPriority, number> = {
+    high: 0,
+    medium: 1,
+    low: 2,
+  };
+
+  const sorted = [...filtered].sort((a, b) => {
+    let order = 0;
+
+    switch (query.sort) {
+      case 'newest':
+        order = b.createdAt.localeCompare(a.createdAt);
+        break;
+      case 'dueDate':
+        order =
+          a.dueDate === null
+            ? b.dueDate === null
+              ? 0
+              : 1
+            : b.dueDate === null
+              ? -1
+              : a.dueDate.localeCompare(b.dueDate);
+        break;
+      case 'priority':
+        order = priorityOrder[a.priority] - priorityOrder[b.priority];
+        break;
+      case 'title':
+        order = a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
+        break;
+    }
+
+    return order || a.id.localeCompare(b.id);
+  });
+
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(query.page, totalPages);
+  const start = (page - 1) * PAGE_SIZE;
+
+  return {
+    items: sorted.slice(start, start + PAGE_SIZE),
+    total,
+    page,
+    pageSize: PAGE_SIZE,
+    totalPages,
+  };
 }

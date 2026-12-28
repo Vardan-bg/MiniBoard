@@ -55,22 +55,25 @@
 - T2.0 Каркас apps/web: Next.js 16.5.3 (App Router, Turbopack, Cache Components), React 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3; `@miniboard/web` в workspace, tsconfig extends `@miniboard/config`, ESLint Next, скрипт typecheck (`next typegen && tsc --noEmit`); `pnpm lint` / `typecheck` / `format:check`, `next build` и `dev` (HTTP 200) зелёные; PR #2, CI зелёный (merge `8571b1f`). Хвосты T2.0 (в начале T2.1): убрать `"packageManager": "pnpm@10.22.0"` из `apps/web/package.json` и вложенный `apps/web/pnpm-workspace.yaml`
 - T2.1 Маршруты и shell: route groups `(app)`/`(auth)`, общий layout с навигацией (`AppNav` — client component с `usePathname` под `Suspense`), заглушки `/tasks`, `/tasks/[id]` (`PageProps` + `Suspense` для `params`), `/stats`, `/profile`, `/login`, `/register`, redirect `/` → `/tasks`; хвосты T2.0 закрыты; `pnpm install`/`lint`/`typecheck`/`format:check`, `next build` и `dev` зелёные; PR #3 (`34c2b84`) merged. Хвосты T2.1 (в начале T2.2): перенести `login`/`register` внутрь `(auth)` и оформить `AuthLayout`; `<h1>` на `/tasks/[id]`; `description` метаданных (task manager, не message board); удалить локальную ветку `feat/t2.1-routes-shell`
 - T2.2 Tailwind v4 токены и темы: семантические CSS-переменные (`:root`/`.dark`) + `@theme inline` в `globals.css`, class-стратегия `@custom-variant dark`, `body` из токенов (Geist); inline-скрипт в `<head>` + `suppressHydrationWarning` (без FOUC), `ThemeToggle` (client, localStorage + `prefers-color-scheme`, плавный переход с `prefers-reduced-motion`), токены в shell/auth/app-nav; хвосты T2.1 закрыты (`login`/`register` в `(auth)`, `AuthLayout`, `<h1>` на `/tasks/[id]`, `description`); PR #4 (`5b3af3a`), CI зелёный; в браузере проверено: темы переключаются и сохраняются, 0 ошибок/предупреждений в консоли. Хвосты T2.2 (в начале T2.3): убрать дубль `localStorage.setItem` в `theme-toggle.tsx`, обернуть `setItem` в try/catch, `<h1>Task {id}</h1>`, `outline-2` у бренд-ссылки
+- T2.3 loading/error/not-found: `(app)/loading.tsx` и `(app)/error.tsx` (client boundary: `error: unknown`, `retry()`, `useEffect`-лог, `Try again`) — загрузка и ошибка внутри shell; root `not-found.tsx` (`section`, токены, 404); fallback навигации и `/tasks/[id]` в виде скелетонов; хвосты T2.2 закрыты; PR #5 (`e890e39`), CI зелёный; `lint`/`typecheck`/`format:check`/`build` зелёные; `/does-not-exist` → 404 в теме, `/tasks/42` → `<h1>Task 42</h1>`. Мелочь: ссылка в root not-found ведёт на `/` (через редирект) вместо `/tasks`
+- T2.4 Mock-слой: локальные типы (`Task`, `User`, `TaskStats`; ISO-строки; `TASK_STATUSES`/`TASK_PRIORITIES` `as const`), 27 детерминированных задач (декабрь 2026 — январь 2027), async `repository` с задержкой 300 мс (`getTasks`, `getTaskById`, `getTaskStats`, `getCurrentUser`), `formatDate` через `Intl` (UTC); `/tasks`, `/tasks/[id]` (`notFound()` → in-shell 404), `/stats` (27/7/20/7), `/profile` — Server Components с Suspense-скелетонами; `'use client'` только `app-nav`, `theme-toggle`, `error`, `(app)/not-found`; `.playwright-mcp/` в ignore; `lint`/`typecheck`/`format:check`/`build` зелёные, браузерная проверка без ошибок
+- T2.5 Task list URL state: search (`q`), status/priority filters, whitelisted sort (`newest`/`dueDate`/`priority`/`title`; stable tie-breaker by `id`, nulls last for `dueDate`), pagination (`PAGE_SIZE = 10`, page clamped to `totalPages`, invalid params fall back safely); `parseTaskListParams` + `getTasksPage` in the mock repository; `/tasks` keeps the header static and awaits `searchParams` inside `<Suspense>`; browser-verified (27 tasks, 3 pages, search/filters/sort, empty state, filter-preserving pagination, back/forward, 0 console errors); `lint`/`typecheck`/`format:check`/`build` green. T2.5 tails (start of T2.6): remove the unused `compareTasks` + `Task` import from `list-params.ts` (lint warning); convert `TaskFilters` to a Server Component GET form with `defaultValue` (no `'use client'`, no `useState`/`useRouter`/key remount hack), Reset as plain `<a href="/tasks">`
 
 ### Задачи этапа
 
 - [x] T2.0 create-next-app в apps/web (TS, Tailwind, App Router), подключение к workspace, pnpm dev
 - [x] T2.1 Маршруты/route groups: (auth)/login, (auth)/register, (app)/tasks, (app)/tasks/[id], (app)/stats, (app)/profile; общий shell с навигацией
 - [x] T2.2 Tailwind v4: дизайн-токены в `globals.css` (`@theme inline`), светлая/тёмная темы (класс `.dark`, переключатель, без вспышки)
-- [ ] T2.3 loading.tsx, error.tsx, not-found.tsx, Suspense; Server Components по умолчанию, объяснение каждого 'use client'
-- [ ] T2.4 mock-слой данных + локальные типы
-- [ ] T2.5 Список задач: фильтр, поиск, сортировка, пагинация через URL search params
+- [x] T2.3 loading.tsx, error.tsx, not-found.tsx, Suspense; Server Components по умолчанию, объяснение каждого 'use client'
+- [x] T2.4 mock-слой данных + локальные типы (задачи, пользователь, статистика), подключение к экранам без фильтров и форм
+- [x] T2.5 Task list: search, status/priority filters, sorting, pagination via URL search params
 - [ ] T2.6 Формы login/register и создания/редактирования задачи: валидация, pending, error
 - [ ] T2.7 Адаптивность, базовая доступность (label, focus, семантика)
 - [ ] Валидация этапа
 
 ### Следующая задача
 
-T2.3 — loading.tsx, error.tsx, not-found.tsx, осознанные Suspense-границы; первым коммитом — хвосты T2.2.
+T2.6 — forms for login/register and create/edit task: validation, pending state, errors (mock Server Actions + `useActionState`); first commit — T2.5 tails.
 
 ## Проблемы и открытые вопросы
 
@@ -81,16 +84,19 @@ T2.3 — loading.tsx, error.tsx, not-found.tsx, осознанные Suspense-г
 
 ## Журнал
 
-| Дата       | Событие                                                                                                                                                           |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                                                                                    |
-| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                                                                                     |
-| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                                                                                           |
-| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                                                                                   |
-| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4                                                                           |
-| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5                                                                       |
-| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён                                                                    |
-| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                                                                                        |
-| 2026-12-27 | T2.0 принята: apps/web (Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5), PR #2, CI и build зелёные. Выдана T2.1; хвосты pnpm-конфига — в T2.1                       |
-| 2026-12-28 | T2.1 принята с хвостами (login/register в (auth), h1 на /tasks/[id], description) — фикс первым коммитом T2.2. Выдана T2.2: Tailwind-токены и светлая/тёмная темы |
-| 2026-12-28 | T2.2 принята: Tailwind-токены, светлая/тёмная тема, переключатель без FOUC; PR #4, CI и браузерная проверка зелёные. Выдана T2.3; хвосты — в T2.3                 |
+| Дата       | Событие                                                                                                                                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                                                                                                |
+| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                                                                                                 |
+| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                                                                                                       |
+| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                                                                                               |
+| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4                                                                                       |
+| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5                                                                                   |
+| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён                                                                                |
+| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                                                                                                    |
+| 2026-12-27 | T2.0 принята: apps/web (Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5), PR #2, CI и build зелёные. Выдана T2.1; хвосты pnpm-конфига — в T2.1                                   |
+| 2026-12-28 | T2.1 принята с хвостами (login/register в (auth), h1 на /tasks/[id], description) — фикс первым коммитом T2.2. Выдана T2.2: Tailwind-токены и светлая/тёмная темы             |
+| 2026-12-28 | T2.2 принята: Tailwind-токены, светлая/тёмная тема, переключатель без FOUC; PR #4, CI и браузерная проверка зелёные. Выдана T2.3; хвосты — в T2.3                             |
+| 2026-12-28 | T2.3 принята: loading/error/not-found, Suspense-аудит; PR #5 (e890e39), CI и проверки зелёные. Выдана T2.4: mock-слой и локальные типы                                        |
+| 2026-12-28 | T2.4 принята: mock-слой, типы, async repository, formatDate, in-shell 404; lint/typecheck/format/build и браузер зелёные. Выдана T2.5: список задач и URL-состояние           |
+| 2026-12-28 | T2.5 accepted: URL-driven task list (search/filters/sort/pagination); PR pending. Tails (remove dead `compareTasks`, server GET filter form) go into T2.6. Issued T2.6: forms |

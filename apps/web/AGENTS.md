@@ -16,4 +16,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-create data, content, code comments only on english
+## Language (mandatory)
+
+All code, identifiers, comments, mock/fixture data, UI copy, and docs in this repository must be written in English. Never write in other languages in files, comments, or data.
