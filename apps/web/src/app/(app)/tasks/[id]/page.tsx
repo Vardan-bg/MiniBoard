@@ -1,25 +1,15 @@
 import { Suspense } from 'react';
 
+import { getTaskById } from '@/lib/mock/repository';
+import TaskDetails from './_components/task-details';
+import TaskDetailsSkeleton from './_components/task-details-skeleton';
+
 export default function TaskPage(props: PageProps<'/tasks/[id]'>) {
+  const taskPromise = props.params.then(({ id }) => getTaskById(id));
+
   return (
-    <Suspense
-      fallback={
-        <div role="status" className="space-y-4">
-          <span className="sr-only">Loading task…</span>
-          <div
-            aria-hidden="true"
-            className="h-8 w-48 rounded-lg bg-muted motion-safe:animate-pulse"
-          />
-          <div aria-hidden="true" className="h-16 rounded-lg bg-muted motion-safe:animate-pulse" />
-        </div>
-      }
-    >
-      <TaskDetails pageProps={props} />
+    <Suspense fallback={<TaskDetailsSkeleton />}>
+      <TaskDetails taskPromise={taskPromise} />
     </Suspense>
   );
-}
-
-async function TaskDetails({ pageProps }: { pageProps: PageProps<'/tasks/[id]'> }) {
-  const { id } = await pageProps.params;
-  return <h1>Task {id}</h1>;
 }
