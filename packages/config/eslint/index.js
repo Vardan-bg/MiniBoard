@@ -24,9 +24,19 @@ export default [
   },
 
   {
-    files: ['apps/*/src/**/*.{js,jsx,ts,tsx}'],
+    files: ['apps/web/src/**/*.{js,jsx,ts,tsx}'],
     languageOptions: {
       globals: globals.browser,
+    },
+  },
+  {
+    files: [
+      'apps/api/src/**/*.{js,jsx,ts,tsx}',
+      'apps/worker/src/**/*.{js,jsx,ts,tsx}',
+      'packages/*/src/**/*.{js,jsx,ts,tsx}',
+    ],
+    languageOptions: {
+      globals: globals.node,
     },
   },
 ];

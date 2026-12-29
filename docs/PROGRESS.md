@@ -8,8 +8,8 @@
 | #   | Этап                      | Статус   | Завершён   |
 | --- | ------------------------- | -------- | ---------- |
 | 1   | Подготовка проекта        | Завершён | 2026-12-27 |
-| 2   | React и Next.js           | В работе | —          |
-| 3   | Fastify Backend           | Ожидает  | —          |
+| 2   | React и Next.js           | Завершён | 2026-12-29 |
+| 3   | Fastify Backend           | В работе | —          |
 | 4   | PostgreSQL                | Ожидает  | —          |
 | 5   | Authentication и Security | Ожидает  | —          |
 | 6   | TanStack Query            | Ожидает  | —          |
@@ -48,7 +48,7 @@
 
 Этап 1 завершён и провалидирован. Переход к этапу 2.
 
-## Текущий этап: 2. React и Next.js (Web на mock-данных)
+## Этап 2. React и Next.js (Web на mock-данных) — завершён (2026-12-29)
 
 ### Сделано
 
@@ -71,11 +71,29 @@
 - [x] T2.5 Task list: search, status/priority filters, sorting, pagination via URL search params
 - [x] T2.6 Forms: login/register and create/edit task — validation, pending state, errors
 - [x] T2.7 Accessibility and responsiveness: mobile-first layouts, labels, focus, semantics, contrast, reduced motion
-- [ ] Валидация этапа
+- [x] Stage validation
+
+### Итог
+
+Stage 2 completed and validated (2026-12-29). PR #8 merged (`52e2d95`), CI green; all seven stage criteria verified.
+
+## Текущий этап: 3. Fastify Backend
+
+### Сделано
+
+- (nothing yet)
+
+### Задачи этапа
+
+- [ ] T3.0 Scaffold `apps/api`: Fastify, config, Pino logger, `buildApp()` / `listen()`, graceful shutdown, `/health`, `fastify.inject` test
+- [ ] T3.1 Plugins structure + Zod type provider + unified error/404 handler + request id in errors
+- [ ] T3.2 Tasks REST + in-memory repository (list/create/get/patch/delete, statuses 200/201/204/400/404/422)
+- [ ] T3.3 OpenAPI + Swagger UI at `/docs` generated from Zod schemas
+- [ ] T3.4 CORS allowlist from env + fastify.inject tests + stage validation
 
 ### Следующая задача
 
-T2.7 accepted; all Stage 2 criteria pass locally. Open PR for `feat/t2.7-a11y-responsive`, wait for green CI, merge, then Stage 2 closes and Stage 3 starts.
+T3.0 — scaffold `apps/api` with Fastify, env config, Pino JSON logger with redact, `buildApp()` separated from `listen()`, graceful shutdown, `/health` route plugin, and one `fastify.inject` test.
 
 ## Проблемы и открытые вопросы
 
@@ -104,3 +122,4 @@ T2.7 accepted; all Stage 2 criteria pass locally. Open PR for `feat/t2.7-a11y-re
 | 2026-12-28 | T2.5 accepted: URL-driven task list (search/filters/sort/pagination); PR pending. Tails (remove dead `compareTasks`, server GET filter form) go into T2.6. Issued T2.6: forms                                |
 | 2026-12-29 | T2.6 accepted: mock Server Actions + `useActionState` forms (auth, create/edit task), validation/pending/errors, `revalidatePath`; checks and browser flows green. Issued T2.7: responsive + a11y audit      |
 | 2026-12-29 | T2.7 accepted: skip link, focus rings, 16px mobile inputs, contrast tokens, no overflow 360/768/1280, keyboard walkthrough; checks green. Local Stage 2 validation: all criteria met; awaiting T2.7 PR merge |
+| 2026-12-29 | T2.7 merged (PR #8, 52e2d95), CI green; Stage 2 validated and closed. Stage 3 started, issued T3.0: `apps/api` Fastify scaffold                                                                              |
