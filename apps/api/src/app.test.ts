@@ -100,6 +100,32 @@ test('AppError returns its status, code, message, and requestId', async () => {
   }
 });
 
+test('malformed JSON body returns a 400 client error envelope', async () => {
+  const app = createTestApp();
+
+  app.post('/test-json', async () => ({ ok: true }));
+
+  try {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/test-json',
+      headers: { 'content-type': 'application/json' },
+      payload: '{bad',
+    });
+    const body = response.json();
+
+    assert.equal(response.statusCode, 400);
+    assert.equal(body.error.code, 'FST_ERR_CTP_INVALID_JSON_BODY');
+    assert.equal(body.error.message, 'Bad Request');
+    assert.equal(typeof body.error.requestId, 'string');
+    assert.match(body.error.requestId, UUID_PATTERN);
+    assert.equal('stack' in body.error, false);
+    assert.equal(response.body.includes('"stack"'), false);
+  } finally {
+    await app.close();
+  }
+});
+
 test('unexpected error returns sanitized INTERNAL_ERROR envelope', async () => {
   const app = createTestApp();
 

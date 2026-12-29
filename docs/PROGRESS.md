@@ -82,18 +82,19 @@ Stage 2 completed and validated (2026-12-29). PR #8 merged (`52e2d95`), CI green
 ### Сделано
 
 - T3.0 API scaffold: workspace package `@miniboard/api` (Fastify 5.12, Zod 4.6, tsx), NodeNext tsconfig + `tsconfig.build.json` (dist); Zod env config with empty-string defaults and readable validation errors; `buildApp()` separated from `listen()`, UUID `genReqId`, JSON Pino logger with redact (`authorization`, `cookie`, `set-cookie`, censor `[redacted]`), `/health` route plugin (`src/routes/health.ts`); `server.ts` graceful SIGINT/SIGTERM shutdown; `node:test` + `fastify.inject` health test; root `test` script + CI `Run tests` step; ESLint node globals split for API; `.env.example` adds `HOST`/`LOG_LEVEL`; `lint`/`typecheck`/`format:check`/`test`/`build` green; smoke: `/health` 200, JSON logs with UUID reqId, invalid `PORT` exits 1
+- T3.1 Type provider & errors: `fastify-type-provider-zod` 7 with `withTypeProvider<ZodTypeProvider>()` + validator/serializer compilers, typed health route with response schema; `AppError`; global plugin `src/plugins/error-handler.ts` (fastify-plugin) with unified envelope `{ error: { code, message, requestId, details? } }` for 400 validation (`hasZodFastifySchemaValidationErrors`, path/message details), `AppError` (422 tested), Fastify 4xx client errors, 404 not-found handler, sanitized 500 `INTERNAL_ERROR`; `requestId` = UUID; 5 inject tests (health, 404, 400, 422, 500) green; `lint`/`typecheck`/`format:check`/`test`/`build` green
 
 ### Задачи этапа
 
 - [x] T3.0 API scaffold: Fastify, config, Pino logger, `buildApp()` / `listen()`, graceful shutdown, `/health` plugin, `fastify.inject` test
-- [ ] T3.1 Plugins structure + Zod type provider + unified error/404 handler + request id in errors
+- [x] T3.1 Plugins structure + Zod type provider + unified error/404 handler + request id in errors
 - [ ] T3.2 Tasks REST + in-memory repository (list/create/get/patch/delete, statuses 200/201/204/400/404/422)
 - [ ] T3.3 OpenAPI + Swagger UI at `/docs` generated from Zod schemas
 - [ ] T3.4 CORS allowlist from env + fastify.inject tests + stage validation
 
 ### Следующая задача
 
-T3.1 — Zod type provider (`fastify-type-provider-zod`), modular plugins (`plugins/error-handler.ts`), unified JSON error envelope and 404 handler with `requestId`, `AppError`, no stack leaks, validation → 400; tests for 400/404/422/500 paths.
+T3.2 — tasks module in `apps/api`: Zod schemas + typed routes plugin, in-memory repository (factory + DI in `buildApp`), REST `GET/POST /tasks`, `GET/PATCH/DELETE /tasks/:id`, list query (q/status/priority/sort/page/pageSize) aligned with web mock, statuses 200/201/204/400/404/422, inject tests.
 
 ## Проблемы и открытые вопросы
 
@@ -124,3 +125,4 @@ T3.1 — Zod type provider (`fastify-type-provider-zod`), modular plugins (`plug
 | 2026-12-29 | T2.7 accepted: skip link, focus rings, 16px mobile inputs, contrast tokens, no overflow 360/768/1280, keyboard walkthrough; checks green. Local Stage 2 validation: all criteria met; awaiting T2.7 PR merge |
 | 2026-12-29 | T2.7 merged (PR #8, 52e2d95), CI green; Stage 2 validated and closed. Stage 3 started, issued T3.0: `apps/api` Fastify scaffold                                                                              |
 | 2026-12-30 | T3.0 accepted: `apps/api` scaffold (config, Pino JSON + UUID reqId + redact, buildApp/listen, shutdown, `/health` plugin, inject test, CI tests); smoke green. Issued T3.1: type provider + unified errors   |
+| 2026-12-30 | T3.1 accepted: Zod type provider, AppError, global error/404 plugin, unified envelope with requestId, 5 inject tests green; checks/build green. Issued T3.2: tasks REST + in-memory repository               |
