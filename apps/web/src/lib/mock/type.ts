@@ -4,13 +4,16 @@ export type TaskPriority = (typeof TASK_PRIORITIES)[number];
 export const TASK_STATUSES = ['todo', 'in_progress', 'done'] as const;
 export const TASK_PRIORITIES = ['low', 'medium', 'high'] as const;
 
-export interface Task {
-  id: string;
+export interface TaskInput {
   title: string;
   description: string | null;
   status: TaskStatus;
   priority: TaskPriority;
   dueDate: string | null;
+}
+
+export interface Task extends TaskInput {
+  id: string;
   createdAt: string;
   updatedAt: string;
 }

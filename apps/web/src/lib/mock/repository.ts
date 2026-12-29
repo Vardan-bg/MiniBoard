@@ -1,5 +1,5 @@
 import { mockTasks, mockUser } from './data';
-import type { Task, TaskPriority, TaskStats, User } from './type';
+import type { Task, TaskInput, TaskPriority, TaskStats, User } from './type';
 import { PAGE_SIZE, type TaskListQuery } from '@/lib/tasks/list-params';
 
 const MOCK_DELAY_MS = 300;
@@ -29,6 +29,43 @@ function getToday(): string {
 export async function getTasks(): Promise<Task[]> {
   await delay();
   return mockTasks;
+}
+
+export async function createTask(input: TaskInput): Promise<Task> {
+  await delay();
+  const newTask: Task = {
+    id: crypto.randomUUID(),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    ...input,
+  };
+  mockTasks.push(newTask);
+  return newTask;
+}
+
+export async function registerUser(): Promise<User> {
+  await delay(400);
+  return mockUser;
+}
+
+export async function loginUser(): Promise<User> {
+  await delay(400);
+  return mockUser;
+}
+
+export async function updateTask(id: string, input: TaskInput): Promise<Task | null> {
+  await delay();
+  const existingTask = mockTasks.find((task) => task.id === id);
+  if (!existingTask) return null;
+
+  const updatedTask: Task = {
+    ...existingTask,
+    ...input,
+    updatedAt: new Date().toISOString(),
+  };
+  const taskIndex = mockTasks.findIndex((task) => task.id === id);
+  mockTasks[taskIndex] = updatedTask;
+  return updatedTask;
 }
 
 export async function getTaskById(id: string): Promise<Task | null> {
