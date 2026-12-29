@@ -25,12 +25,17 @@ export default async function TaskDetails({ taskPromise }: TaskDetailsProps) {
       {task.description ? (
         <p className="mt-6 whitespace-pre-line text-foreground">{task.description}</p>
       ) : null}
-      <Link
-        href="/tasks"
-        className="mt-8 inline-block font-medium text-primary underline-offset-4 hover:underline"
-      >
-        Back to tasks
-      </Link>
+      <div className="mt-8 flex items-center gap-4">
+        <Link
+          href={`/tasks/${task.id}/edit`}
+          className="inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          Edit
+        </Link>
+        <Link href="/tasks" className="font-medium text-primary underline-offset-4 hover:underline">
+          Back to tasks
+        </Link>
+      </div>
     </article>
   );
 }
