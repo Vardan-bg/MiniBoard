@@ -33,6 +33,8 @@ test('unknown URL returns NOT_FOUND envelope', async () => {
     const body = response.json();
 
     assert.equal(response.statusCode, 404);
+    assert.match(response.headers['content-type'] ?? '', /^application\/json/);
+    assert.equal(response.body.includes('<html'), false);
     assert.equal(body.error.code, 'NOT_FOUND');
     assert.equal(body.error.message, 'Route not found');
     assert.equal(typeof body.error.requestId, 'string');
