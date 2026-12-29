@@ -48,7 +48,7 @@ export default function ThemeToggle() {
       aria-label="Toggle color theme"
       title="Toggle color theme"
       onClick={toggleTheme}
-      className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 text-foreground motion-safe:transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <span aria-hidden="true" className="dark:hidden">
         ☀
