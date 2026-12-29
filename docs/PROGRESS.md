@@ -1,7 +1,7 @@
 # Прогресс обучения MiniBoard
 
 Обновляется по итогам валидации. Этап считается завершённым только после успешной проверки.
-Последнее обновление: 2026-12-29
+Последнее обновление: 2026-12-30
 
 ## Сводка этапов
 
@@ -81,11 +81,11 @@ Stage 2 completed and validated (2026-12-29). PR #8 merged (`52e2d95`), CI green
 
 ### Сделано
 
-- (nothing yet)
+- T3.0 API scaffold: workspace package `@miniboard/api` (Fastify 5.12, Zod 4.6, tsx), NodeNext tsconfig + `tsconfig.build.json` (dist); Zod env config with empty-string defaults and readable validation errors; `buildApp()` separated from `listen()`, UUID `genReqId`, JSON Pino logger with redact (`authorization`, `cookie`, `set-cookie`, censor `[redacted]`), `/health` route plugin (`src/routes/health.ts`); `server.ts` graceful SIGINT/SIGTERM shutdown; `node:test` + `fastify.inject` health test; root `test` script + CI `Run tests` step; ESLint node globals split for API; `.env.example` adds `HOST`/`LOG_LEVEL`; `lint`/`typecheck`/`format:check`/`test`/`build` green; smoke: `/health` 200, JSON logs with UUID reqId, invalid `PORT` exits 1
 
 ### Задачи этапа
 
-- [ ] T3.0 Scaffold `apps/api`: Fastify, config, Pino logger, `buildApp()` / `listen()`, graceful shutdown, `/health`, `fastify.inject` test
+- [x] T3.0 API scaffold: Fastify, config, Pino logger, `buildApp()` / `listen()`, graceful shutdown, `/health` plugin, `fastify.inject` test
 - [ ] T3.1 Plugins structure + Zod type provider + unified error/404 handler + request id in errors
 - [ ] T3.2 Tasks REST + in-memory repository (list/create/get/patch/delete, statuses 200/201/204/400/404/422)
 - [ ] T3.3 OpenAPI + Swagger UI at `/docs` generated from Zod schemas
@@ -93,7 +93,7 @@ Stage 2 completed and validated (2026-12-29). PR #8 merged (`52e2d95`), CI green
 
 ### Следующая задача
 
-T3.0 — scaffold `apps/api` with Fastify, env config, Pino JSON logger with redact, `buildApp()` separated from `listen()`, graceful shutdown, `/health` route plugin, and one `fastify.inject` test.
+T3.1 — Zod type provider (`fastify-type-provider-zod`), modular plugins (`plugins/error-handler.ts`), unified JSON error envelope and 404 handler with `requestId`, `AppError`, no stack leaks, validation → 400; tests for 400/404/422/500 paths.
 
 ## Проблемы и открытые вопросы
 
@@ -123,3 +123,4 @@ T3.0 — scaffold `apps/api` with Fastify, env config, Pino JSON logger with red
 | 2026-12-29 | T2.6 accepted: mock Server Actions + `useActionState` forms (auth, create/edit task), validation/pending/errors, `revalidatePath`; checks and browser flows green. Issued T2.7: responsive + a11y audit      |
 | 2026-12-29 | T2.7 accepted: skip link, focus rings, 16px mobile inputs, contrast tokens, no overflow 360/768/1280, keyboard walkthrough; checks green. Local Stage 2 validation: all criteria met; awaiting T2.7 PR merge |
 | 2026-12-29 | T2.7 merged (PR #8, 52e2d95), CI green; Stage 2 validated and closed. Stage 3 started, issued T3.0: `apps/api` Fastify scaffold                                                                              |
+| 2026-12-30 | T3.0 accepted: `apps/api` scaffold (config, Pino JSON + UUID reqId + redact, buildApp/listen, shutdown, `/health` plugin, inject test, CI tests); smoke green. Issued T3.1: type provider + unified errors   |
