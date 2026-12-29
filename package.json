@@ -28,6 +28,7 @@
   "scripts": {
     "prepare": "husky",
     "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

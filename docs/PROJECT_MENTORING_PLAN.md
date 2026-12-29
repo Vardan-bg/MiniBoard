@@ -107,15 +107,17 @@ Frontend + Node.js.
 Темы: App Router, layouts и route groups, Server vs Client Components, props/state, hooks,
 формы, Suspense, loading/error/not-found, Tailwind, адаптивность, базовая доступность.
 Результат: `apps/web` на Next.js + TS + Tailwind, данные из локального mock-модуля.
+Статус этапа: завершён (2026-12-29).
+
 Критерии:
 
-- [ ] Маршруты: /login, /register, /(app)/tasks, /(app)/tasks/[id] или модалка, /(app)/stats, /(app)/profile; общий layout с навигацией.
-- [ ] Есть loading.tsx, error.tsx, not-found.tsx; Suspense используется осознанно.
-- [ ] Server Components по умолчанию; `'use client'` только при необходимости, в каждом случае умеешь объяснить.
-- [ ] Формы логина, регистрации, задачи: валидация, состояние отправки, ошибки.
-- [ ] Список задач: фильтр, поиск, сортировка, пагинация на mock-данных; состояние списка — в URL.
-- [ ] Адаптивность (mobile-first), семантика, label у полей, видимый focus.
-- [ ] Нет обращений к реальному API; mock-модуль изолирован для последующей замены.
+- [x] Маршруты: /login, /register, /(app)/tasks, /(app)/tasks/[id] или модалка, /(app)/stats, /(app)/profile; общий layout с навигацией.
+- [x] Есть loading.tsx, error.tsx, not-found.tsx; Suspense используется осознанно.
+- [x] Server Components по умолчанию; `'use client'` только при необходимости, в каждом случае умеешь объяснить.
+- [x] Формы логина, регистрации, задачи: валидация, состояние отправки, ошибки.
+- [x] Список задач: фильтр, поиск, сортировка, пагинация на mock-данных; состояние списка — в URL.
+- [x] Адаптивность (mobile-first), семантика, label у полей, видимый focus.
+- [x] Нет обращений к реальному API; mock-модуль изолирован для последующей замены.
 
 ### Этап 3. Fastify Backend
 
