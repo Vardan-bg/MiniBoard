@@ -9,9 +9,12 @@ import {
 import type { Config } from './config.js';
 import { errorHandler } from './plugins/error-handler.js';
 import { healthRoutes } from './routes/health.js';
+import { createInMemoryTaskRepository, type TaskRepository } from './tasks/repository.js';
+import { createTasksRoutes } from './tasks/routes.js';
 
 export interface BuildAppOptions {
   logger?: boolean;
+  taskRepository?: TaskRepository;
 }
 
 export function buildApp(config: Config, options: BuildAppOptions = {}) {
@@ -38,6 +41,9 @@ export function buildApp(config: Config, options: BuildAppOptions = {}) {
 
   app.register(errorHandler);
   app.register(healthRoutes);
+  app.register(createTasksRoutes(options.taskRepository ?? createInMemoryTaskRepository()), {
+    prefix: '/tasks',
+  });
 
   return app;
 }
