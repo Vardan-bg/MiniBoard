@@ -1,6 +1,9 @@
-import { randomUUID } from 'node:crypto';
+﻿import { randomUUID } from 'node:crypto';
 import Fastify from 'fastify';
+import swagger from '@fastify/swagger';
+import swaggerUi from '@fastify/swagger-ui';
 import {
+  jsonSchemaTransform,
   serializerCompiler,
   validatorCompiler,
   type ZodTypeProvider,
@@ -11,6 +14,16 @@ import { errorHandler } from './plugins/error-handler.js';
 import { healthRoutes } from './routes/health.js';
 import { createInMemoryTaskRepository, type TaskRepository } from './tasks/repository.js';
 import { createTasksRoutes } from './tasks/routes.js';
+
+// Prefix-scoped `/` routes are reported by Fastify with a trailing slash, while
+// the canonical runtime path is `/tasks`. Keep that canonical path in the spec.
+const swaggerTransform: typeof jsonSchemaTransform = (document) => {
+  const result = jsonSchemaTransform(document);
+  const url =
+    result.url.length > 1 && result.url.endsWith('/') ? result.url.slice(0, -1) : result.url;
+
+  return { ...result, url };
+};
 
 export interface BuildAppOptions {
   logger?: boolean;
@@ -40,6 +53,24 @@ export function buildApp(config: Config, options: BuildAppOptions = {}) {
   app.setSerializerCompiler(serializerCompiler);
 
   app.register(errorHandler);
+  app.register(swagger, {
+    openapi: {
+      info: {
+        title: 'MiniBoard API',
+        description: 'Task management REST API for MiniBoard.',
+        version: '0.1.0',
+      },
+      tags: [
+        { name: 'Health', description: 'Service health checks' },
+        { name: 'Tasks', description: 'Task management operations' },
+      ],
+    },
+    transform: swaggerTransform,
+  });
+  app.register(swaggerUi, {
+    routePrefix: '/docs',
+    theme: { title: 'MiniBoard API Docs' },
+  });
   app.register(healthRoutes);
   app.register(createTasksRoutes(options.taskRepository ?? createInMemoryTaskRepository()), {
     prefix: '/tasks',

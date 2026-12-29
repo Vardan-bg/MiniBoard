@@ -1,4 +1,4 @@
-import { z } from 'zod';
+﻿import { z } from 'zod';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 
 const healthResponseSchema = z.object({
@@ -12,6 +12,9 @@ export const healthRoutes: FastifyPluginAsyncZod = async (app) => {
     '/health',
     {
       schema: {
+        tags: ['Health'],
+        summary: 'Check API health',
+        description: 'Returns ok when the API process is running.',
         response: {
           200: healthResponseSchema,
         },

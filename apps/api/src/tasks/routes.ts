@@ -1,4 +1,4 @@
-import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
+﻿import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 
 import { AppError } from '../errors.js';
 import type { TaskRepository } from './repository.js';
@@ -17,6 +17,9 @@ export function createTasksRoutes(repository: TaskRepository): FastifyPluginAsyn
       '/',
       {
         schema: {
+          tags: ['Tasks'],
+          summary: 'List tasks',
+          description: 'Returns a paginated, filtered, and sorted list of tasks.',
           querystring: listQuerySchema,
           response: {
             200: taskListResponseSchema,
@@ -30,6 +33,9 @@ export function createTasksRoutes(repository: TaskRepository): FastifyPluginAsyn
       '/',
       {
         schema: {
+          tags: ['Tasks'],
+          summary: 'Create a task',
+          description: 'Creates a task with defaults for omitted fields.',
           body: createTaskBodySchema,
           response: {
             201: taskSchema,
@@ -47,6 +53,9 @@ export function createTasksRoutes(repository: TaskRepository): FastifyPluginAsyn
       '/:id',
       {
         schema: {
+          tags: ['Tasks'],
+          summary: 'Get a task by id',
+          description: 'Returns a single task by its identifier.',
           params: taskParamsSchema,
           response: {
             200: taskSchema,
@@ -68,6 +77,9 @@ export function createTasksRoutes(repository: TaskRepository): FastifyPluginAsyn
       '/:id',
       {
         schema: {
+          tags: ['Tasks'],
+          summary: 'Update a task',
+          description: 'Partially updates the provided fields of an existing task.',
           params: taskParamsSchema,
           body: updateTaskBodySchema,
           response: {
@@ -96,6 +108,9 @@ export function createTasksRoutes(repository: TaskRepository): FastifyPluginAsyn
       '/:id',
       {
         schema: {
+          tags: ['Tasks'],
+          summary: 'Delete a task',
+          description: 'Deletes a task by its identifier and returns no content.',
           params: taskParamsSchema,
           response: {
             204: taskSchema.nullable(),
