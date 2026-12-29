@@ -53,7 +53,7 @@ export default async function TaskList({ searchParams }: TaskListProps) {
               <div className="min-w-0">
                 <Link
                   href={`/tasks/${task.id}`}
-                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  className="font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {task.title}
                 </Link>

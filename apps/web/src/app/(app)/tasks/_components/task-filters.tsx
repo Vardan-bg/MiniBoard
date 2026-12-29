@@ -29,7 +29,7 @@ const SORT_OPTIONS: { value: TaskSort; label: string }[] = [
 ];
 
 const fieldClass =
-  'min-h-10 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+  'min-h-10 rounded-lg border border-border bg-surface px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-sm';
 const fieldGroupClass = 'flex flex-col gap-1 text-sm font-medium text-foreground';
 const resetClass =
   'inline-flex min-h-10 items-center px-2 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -43,6 +43,7 @@ export function TaskFilters({ query, hasUrlParams }: TaskFiltersProps) {
   return (
     <div
       role="search"
+      aria-label="Task filters"
       className="mt-6 grid gap-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto] lg:items-end"
     >
       <Form id="task-filters" action="/tasks" className="contents">

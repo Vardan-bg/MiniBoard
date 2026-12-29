@@ -25,7 +25,7 @@ const PRIORITY_LABELS: Record<TaskPriority, string> = {
 };
 
 const fieldClass =
-  'min-h-10 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+  'min-h-10 rounded-lg border border-border bg-surface px-3 py-2 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-sm';
 const groupClass = 'flex flex-col gap-1 text-sm font-medium text-foreground';
 
 interface TaskFormProps {
@@ -47,7 +47,7 @@ export function TaskForm({ mode, initialValues, action, cancelHref }: TaskFormPr
       {state.error ? (
         <p
           role="alert"
-          className="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger"
+          className="rounded-lg border border-danger bg-danger/10 px-3 py-2 text-sm text-danger"
         >
           {state.error}
         </p>

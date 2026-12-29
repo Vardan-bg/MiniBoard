@@ -28,8 +28,10 @@ export default function AppNotFound() {
   }
 
   return (
-    <section className="py-8">
-      <h1 className="text-2xl font-semibold">Page not found</h1>
+    <section aria-labelledby="app-not-found-heading" className="py-8">
+      <h1 id="app-not-found-heading" className="text-2xl font-semibold">
+        Page not found
+      </h1>
       <p className="mt-3 text-muted-foreground">
         This page does not exist or may have been removed.
       </p>

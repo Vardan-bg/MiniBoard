@@ -59,6 +59,7 @@
 - T2.4 Mock-слой: локальные типы (`Task`, `User`, `TaskStats`; ISO-строки; `TASK_STATUSES`/`TASK_PRIORITIES` `as const`), 27 детерминированных задач (декабрь 2026 — январь 2027), async `repository` с задержкой 300 мс (`getTasks`, `getTaskById`, `getTaskStats`, `getCurrentUser`), `formatDate` через `Intl` (UTC); `/tasks`, `/tasks/[id]` (`notFound()` → in-shell 404), `/stats` (27/7/20/7), `/profile` — Server Components с Suspense-скелетонами; `'use client'` только `app-nav`, `theme-toggle`, `error`, `(app)/not-found`; `.playwright-mcp/` в ignore; `lint`/`typecheck`/`format:check`/`build` зелёные, браузерная проверка без ошибок
 - T2.5 Task list URL state: search (`q`), status/priority filters, whitelisted sort (`newest`/`dueDate`/`priority`/`title`; stable tie-breaker by `id`, nulls last for `dueDate`), pagination (`PAGE_SIZE = 10`, page clamped to `totalPages`, invalid params fall back safely); `parseTaskListParams` + `getTasksPage` in the mock repository; `/tasks` keeps the header static and awaits `searchParams` inside `<Suspense>`; browser-verified (27 tasks, 3 pages, search/filters/sort, empty state, filter-preserving pagination, back/forward, 0 console errors); `lint`/`typecheck`/`format:check`/`build` green. T2.5 tails (start of T2.6): remove the unused `compareTasks` + `Task` import from `list-params.ts` (lint warning); convert `TaskFilters` to a Server Component GET form with `defaultValue` (no `'use client'`, no `useState`/`useRouter`/key remount hack), Reset as plain `<a href="/tasks">`
 - T2.6 Forms: mock Server Actions in `src/lib/mock/actions.ts` (login/register/create/update) with server-side validation (email/password, title 1–120, description ≤1000, status/priority whitelist, ISO due date), `useActionState` forms (`LoginForm`, `RegisterForm`, `TaskForm`) with pending (disabled + `aria-busy`), field errors + form-level errors, preserved values; routes `/tasks/new` and `/tasks/[id]/edit` with `New task`/`Edit` links; shared form state types in `src/lib/forms/state.ts`; mutation invalidation via `revalidatePath('/(app)/tasks', 'layout')` + `revalidatePath('/stats')` (route group included for typed paths per Next 16 docs); T2.5 tails completed (dead `compareTasks` removed, `TaskFilters` is a Server Component using `next/form`); `lint`/`typecheck`/`format:check`/`build` green; browser-verified login/register validation/error/redirect, create/edit flow, in-shell 404 for missing edit, 0 console errors
+- T2.7 Accessibility and responsiveness: skip link (`#main-content`, focusable `<main>`), `aria-labelledby` on error/not-found sections, `aria-label="Task filters"`, higher-contrast border/danger tokens, `motion-safe` transitions, mobile fields `text-base sm:text-sm` (16px at 360px), explicit `focus-visible` rings on all links/buttons, root `not-found` → `/tasks`, `/` redirect moved to `next.config.ts`; verified 360/768/1280 across all routes (no horizontal overflow, single `<h1>`, all controls labeled, keyboard Tab walkthrough with visible rings, skip link moves focus to `main`, 0 console errors); `lint`/`typecheck`/`format:check`/`build` green; branch `feat/t2.7-a11y-responsive` (`1a3f283`)
 
 ### Задачи этапа
 
@@ -69,12 +70,12 @@
 - [x] T2.4 mock-слой данных + локальные типы (задачи, пользователь, статистика), подключение к экранам без фильтров и форм
 - [x] T2.5 Task list: search, status/priority filters, sorting, pagination via URL search params
 - [x] T2.6 Forms: login/register and create/edit task — validation, pending state, errors
-- [ ] T2.7 Адаптивность, базовая доступность (label, focus, семантика)
+- [x] T2.7 Accessibility and responsiveness: mobile-first layouts, labels, focus, semantics, contrast, reduced motion
 - [ ] Валидация этапа
 
 ### Следующая задача
 
-T2.7 — responsiveness and baseline accessibility audit: mobile-first layouts (360/768/1280), labels, visible focus, semantics/landmarks, keyboard walkthrough, contrast, reduced motion; fix findings before stage 2 validation.
+T2.7 accepted; all Stage 2 criteria pass locally. Open PR for `feat/t2.7-a11y-responsive`, wait for green CI, merge, then Stage 2 closes and Stage 3 starts.
 
 ## Проблемы и открытые вопросы
 
@@ -85,20 +86,21 @@ T2.7 — responsiveness and baseline accessibility audit: mobile-first layouts (
 
 ## Журнал
 
-| Дата       | Событие                                                                                                                                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                                                                                                                          |
-| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                                                                                                                           |
-| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                                                                                                                                 |
-| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                                                                                                                         |
-| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4                                                                                                                 |
-| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5                                                                                                             |
-| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён                                                                                                          |
-| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                                                                                                                              |
-| 2026-12-27 | T2.0 принята: apps/web (Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5), PR #2, CI и build зелёные. Выдана T2.1; хвосты pnpm-конфига — в T2.1                                                             |
-| 2026-12-28 | T2.1 принята с хвостами (login/register в (auth), h1 на /tasks/[id], description) — фикс первым коммитом T2.2. Выдана T2.2: Tailwind-токены и светлая/тёмная темы                                       |
-| 2026-12-28 | T2.2 принята: Tailwind-токены, светлая/тёмная тема, переключатель без FOUC; PR #4, CI и браузерная проверка зелёные. Выдана T2.3; хвосты — в T2.3                                                       |
-| 2026-12-28 | T2.3 принята: loading/error/not-found, Suspense-аудит; PR #5 (e890e39), CI и проверки зелёные. Выдана T2.4: mock-слой и локальные типы                                                                  |
-| 2026-12-28 | T2.4 принята: mock-слой, типы, async repository, formatDate, in-shell 404; lint/typecheck/format/build и браузер зелёные. Выдана T2.5: список задач и URL-состояние                                     |
-| 2026-12-28 | T2.5 accepted: URL-driven task list (search/filters/sort/pagination); PR pending. Tails (remove dead `compareTasks`, server GET filter form) go into T2.6. Issued T2.6: forms                           |
-| 2026-12-29 | T2.6 accepted: mock Server Actions + `useActionState` forms (auth, create/edit task), validation/pending/errors, `revalidatePath`; checks and browser flows green. Issued T2.7: responsive + a11y audit |
+| Дата       | Событие                                                                                                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-27 | Старт. Аудит программы, созданы документы, этап 1, задача T1.0                                                                                                                                               |
+| 2026-12-27 | T1.0 принята: репозиторий, docs, LF, Node 26 LTS. Выдана T1.1                                                                                                                                                |
+| 2026-12-27 | T1.1 принята: pnpm 12.31.0, workspace, `private`/`engines`. Выдана T1.2                                                                                                                                      |
+| 2026-12-27 | T1.2 принята: `@miniboard/config`, ESLint/Prettier/tsconfig, husky. Выдана T1.3                                                                                                                              |
+| 2026-12-27 | T1.3 принята: `contracts` + `api-client`, root-скрипты, workspace protocol. Выдана T1.4                                                                                                                      |
+| 2026-12-27 | T1.4 принята: `.env.example`, префиксы, `.env` ignored, GitHub remote настроен. Выдана T1.5                                                                                                                  |
+| 2026-12-27 | T1.5 принята: PR #1, CI зелёный (install/lint/typecheck/format), merge в main. Этап 1 завершён                                                                                                               |
+| 2026-12-27 | Документы этапа 1 обновлены. Старт этапа 2, выдана T2.0 (Next.js scaffold)                                                                                                                                   |
+| 2026-12-27 | T2.0 принята: apps/web (Next.js 16.5.3, React 19.3.1, Tailwind 4.3.5), PR #2, CI и build зелёные. Выдана T2.1; хвосты pnpm-конфига — в T2.1                                                                  |
+| 2026-12-28 | T2.1 принята с хвостами (login/register в (auth), h1 на /tasks/[id], description) — фикс первым коммитом T2.2. Выдана T2.2: Tailwind-токены и светлая/тёмная темы                                            |
+| 2026-12-28 | T2.2 принята: Tailwind-токены, светлая/тёмная тема, переключатель без FOUC; PR #4, CI и браузерная проверка зелёные. Выдана T2.3; хвосты — в T2.3                                                            |
+| 2026-12-28 | T2.3 принята: loading/error/not-found, Suspense-аудит; PR #5 (e890e39), CI и проверки зелёные. Выдана T2.4: mock-слой и локальные типы                                                                       |
+| 2026-12-28 | T2.4 принята: mock-слой, типы, async repository, formatDate, in-shell 404; lint/typecheck/format/build и браузер зелёные. Выдана T2.5: список задач и URL-состояние                                          |
+| 2026-12-28 | T2.5 accepted: URL-driven task list (search/filters/sort/pagination); PR pending. Tails (remove dead `compareTasks`, server GET filter form) go into T2.6. Issued T2.6: forms                                |
+| 2026-12-29 | T2.6 accepted: mock Server Actions + `useActionState` forms (auth, create/edit task), validation/pending/errors, `revalidatePath`; checks and browser flows green. Issued T2.7: responsive + a11y audit      |
+| 2026-12-29 | T2.7 accepted: skip link, focus rings, 16px mobile inputs, contrast tokens, no overflow 360/768/1280, keyboard walkthrough; checks green. Local Stage 2 validation: all criteria met; awaiting T2.7 PR merge |

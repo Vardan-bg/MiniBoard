@@ -10,9 +10,12 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
   return (
     <section
       role="alert"
+      aria-labelledby="error-heading"
       className="flex min-h-64 flex-col items-center justify-center px-4 py-12 text-center"
     >
-      <h1 className="text-2xl font-bold text-foreground">Something went wrong</h1>
+      <h1 id="error-heading" className="text-2xl font-bold text-foreground">
+        Something went wrong
+      </h1>
       <p className="mt-3 text-muted-foreground">An unexpected error occurred. Please try again.</p>
       <button
         type="button"
