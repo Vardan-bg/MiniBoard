@@ -1,5 +1,6 @@
 ﻿import { randomUUID } from 'node:crypto';
 import Fastify from 'fastify';
+import cors from '@fastify/cors';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import {
@@ -70,6 +71,10 @@ export function buildApp(config: Config, options: BuildAppOptions = {}) {
   app.register(swaggerUi, {
     routePrefix: '/docs',
     theme: { title: 'MiniBoard API Docs' },
+  });
+  app.register(cors, {
+    origin: config.corsOrigins,
+    methods: ['GET', 'HEAD', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   });
   app.register(healthRoutes);
   app.register(createTasksRoutes(options.taskRepository ?? createInMemoryTaskRepository()), {
