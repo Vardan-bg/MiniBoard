@@ -125,16 +125,18 @@ Frontend + Node.js.
 Темы: buildApp/server разделение, плагины, инкапсуляция, hooks/lifecycle, REST, Zod, type provider,
 единый формат ошибок, request id, Pino, CORS, fastify.inject.
 Результат: `apps/api` с in-memory репозиторием, Swagger UI, /health и тестом.
+Статус этапа: завершён (2026-12-31).
+
 Критерии:
 
-- [ ] `buildApp()` отделён от `listen()`; корректное закрытие.
-- [ ] Модульная структура (health, tasks), маршруты как плагины.
-- [ ] Zod-схемы params/query/body и типобезопасные хендлеры; OpenAPI в /docs генерируется из схем.
-- [ ] REST задач: список (пагинация, фильтр, сортировка), create, get by id, patch, delete; корректные статусы 200/201/204/400/404/422.
-- [ ] Единый обработчик ошибок и 404; в ответе код, сообщение, requestId; stack trace наружу не уходит.
-- [ ] Pino: JSON-логи с request id, уровень по env, redact для authorization/cookie.
-- [ ] CORS через allowlist из env.
-- [ ] Минимум один тест через fastify.inject.
+- [x] `buildApp()` отделён от `listen()`; корректное закрытие.
+- [x] Модульная структура (health, tasks), маршруты как плагины.
+- [x] Zod-схемы params/query/body и типобезопасные хендлеры; OpenAPI в /docs генерируется из схем.
+- [x] REST задач: список (пагинация, фильтр, сортировка), create, get by id, patch, delete; корректные статусы 200/201/204/400/404/422.
+- [x] Единый обработчик ошибок и 404; в ответе код, сообщение, requestId; stack trace наружу не уходит.
+- [x] Pino: JSON-логи с request id, уровень по env, redact для authorization/cookie.
+- [x] CORS через allowlist из env.
+- [x] Минимум один тест через fastify.inject.
 
 ### Этап 4. PostgreSQL
 

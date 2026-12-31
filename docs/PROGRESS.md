@@ -1,7 +1,7 @@
 # Прогресс обучения MiniBoard
 
 Обновляется по итогам валидации. Этап считается завершённым только после успешной проверки.
-Последнее обновление: 2026-12-30
+Последнее обновление: 2026-12-31
 
 ## Сводка этапов
 
@@ -9,8 +9,8 @@
 | --- | ------------------------- | -------- | ---------- |
 | 1   | Подготовка проекта        | Завершён | 2026-12-27 |
 | 2   | React и Next.js           | Завершён | 2026-12-29 |
-| 3   | Fastify Backend           | В работе | —          |
-| 4   | PostgreSQL                | Ожидает  | —          |
+| 3   | Fastify Backend           | Завершён | 2026-12-31 |
+| 4   | PostgreSQL                | В работе | —          |
 | 5   | Authentication и Security | Ожидает  | —          |
 | 6   | TanStack Query            | Ожидает  | —          |
 | 7   | Zustand                   | Ожидает  | —          |
@@ -77,7 +77,7 @@
 
 Stage 2 completed and validated (2026-12-29). PR #8 merged (`52e2d95`), CI green; all seven stage criteria verified.
 
-## Текущий этап: 3. Fastify Backend
+## Этап 3. Fastify Backend — завершён (2026-12-31)
 
 ### Сделано
 
@@ -94,11 +94,28 @@ Stage 2 completed and validated (2026-12-29). PR #8 merged (`52e2d95`), CI green
 - [x] T3.2 Tasks REST + in-memory repository (list/create/get/patch/delete, statuses 200/201/204/400/404/422)
 - [x] T3.3 OpenAPI + Swagger UI at `/docs` generated from Zod schemas
 - [x] T3.4 CORS allowlist from env + fastify.inject tests
-- [ ] Stage validation
+- [x] Stage validation
+
+### Итог
+
+Stage 3 completed and validated (2026-12-31). PR #13 merged (`10433b8`), CI green; all eight stage criteria verified (25 inject tests).
+
+## Текущий этап: 4. PostgreSQL
+
+### Сделано
+
+- (nothing yet)
+
+### Задачи этапа
+
+- [ ] T4.0 Dev PostgreSQL + Drizzle connection: compose service (healthcheck/volume), startup instructions, validated `DATABASE_URL`, `pg` pool (limits/timeouts) + Drizzle client, pool closes on shutdown, connection smoke check
+- [ ] T4.1 Drizzle schema + migrations: `users`, `tasks` (NOT NULL, UNIQUE email, CHECK/enum status & priority, FK `tasks.user_id` → `users.id` ON DELETE CASCADE), justified list indexes, committed migrations applied to empty DB
+- [ ] T4.2 Replace in-memory tasks repository with Drizzle repository (list/filter/search/sort/paginate SQL, CRUD, user scope) behind the same `TaskRepository` interface; tests against Postgres
+- [ ] T4.3 Transactions for multi-step ops, `EXPLAIN ANALYZE` of filtered/sorted/paginated list query with explanation, stage validation
 
 ### Следующая задача
 
-T3.4 accepted; all Stage 3 criteria pass locally (25 inject tests). Open PR for `feat/t3.4-cors`, wait for green CI, merge (delete stale remote branches too), then Stage 3 closes and Stage 4 starts.
+T4.0 — dev PostgreSQL in Docker Compose + `DATABASE_URL` validation + `pg` pool/Drizzle client wired into `apps/api` and closed on shutdown (no schema/tables yet).
 
 ## Проблемы и открытые вопросы
 
